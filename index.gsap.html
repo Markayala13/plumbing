@@ -4,21 +4,20 @@
   Source: https://github.com/8bsite/lighting-store-website-template
   MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
   One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
-  GSAP build (GSAP, ScrollTrigger, Lenis). The main file, index.html, is the same design without libraries.
+  Scroll motion: CSS scroll-driven animations and an inline script, no libraries. A GSAP build of this page: index.gsap.html.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>502 Pro Remodel JC | Kitchen, Bath &amp; Home Remodeling in Indianapolis, IN</title>
-<meta name="description" content="502 Pro Remodel JC serves the Greater Indianapolis Area with kitchen remodeling, bathroom renovation, basement finishing, outdoor living and siding installation. Licensed &amp; insured. Free consultation. Call (317) 717-2197.">
+<title>PlumbManiacs Inc. | 24/7 Plumbing in Los Angeles &amp; Sylmar, CA</title>
+<meta name="description" content="Family-owned 24/7 plumbing in Los Angeles and Sylmar, CA. PlumbManiacs Inc. Free estimates, licensed &amp; insured #1143262. Call (866) 611-9238.">
 <meta name="generator" content="8B Templates">
 <meta property="og:type" content="website">
-<meta property="og:title" content="502 Pro Remodel JC | Kitchen, Bath &amp; Home Remodeling in Indianapolis, IN">
-<meta property="og:description" content="502 Pro Remodel JC serves the Greater Indianapolis Area with kitchen remodeling, bathroom renovation, basement finishing, outdoor living and siding installation. Licensed &amp; insured. Free consultation. Call (317) 717-2197.">
-<meta property="og:image" content="https://your-domain.example/preview.png" data-8b-placeholder="og-image">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo%20502.jpeg" data-8b-placeholder="favicon">
+<meta property="og:title" content="PlumbManiacs Inc. | 24/7 Plumbing in Los Angeles &amp; Sylmar, CA">
+<meta property="og:description" content="Family-owned 24/7 plumbing in Los Angeles and Sylmar, CA. PlumbManiacs Inc. Free estimates, licensed &amp; insured #1143262. Call (866) 611-9238.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121A22'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-family='Arial' font-weight='700' fill='%23FECB00'%3EPM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -74,10 +73,10 @@
 <style data-8b-part="tokens">
 @layer tokens {
 :root {
-  --color-1: #ececec;
-  --color-2: #121212;
+  --color-1: #ffffff;
+  --color-2: #000000;
   --color-3: #ffffff;
-  --color-4: #0089fd;
+  --color-4: #FECB00;
   --color-5: #555555;
   --color-6: #a3a3a3;
   --font-1: "Geist", "Geist Fallback", "Arial", sans-serif;
@@ -100,10 +99,6 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
-.lenis.lenis-smooth iframe { pointer-events: none; }
 }
 </style>
 <style data-8b-part="system">
@@ -145,12 +140,35 @@ html.lenis, html.lenis body { height: auto; }
 #navigation .nav-bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--space-2); }
 #navigation .nav-mark { display: flex; align-items: center; text-decoration: none; line-height: 0; padding: 0; }
 #navigation .nav-mark img { display: block; width: 44px; height: 44px; max-width: none; object-fit: contain; }
+
+#navigation .nav-mark { line-height: 1; }
+#navigation .nav-logo-text { display: inline-block; font-size: 18px; font-weight: 700; letter-spacing: .02em; color: #000000; line-height: 1; }
+#navigation .nav-menu .nav-logo-text { color: #FECB00; }
+#navigation .nav-menu { background: #121A22; }
+#footer { background: #121A22; }
+#thursdays { background: #121A22; }
+#opening .op-night { background: #121A22; }
+#opening .op-night__cta .op-night__call { color: #000000; }
+#opening .op-night__lede { margin-top: 18px; max-width: 36em; color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+#opening .op-night__bg .ph, #opening .op-night__bg img, #opening .op-night__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.ph { display: block; width: 100%; height: 100%; min-height: 100%; background: #121A22; }
+.ph--yellow { background: #FECB00; }
+img[src*="public/images/services/"] { background: #121A22; visibility: hidden; }
+.rm-room__media .ph, .pl-media .ph, .th-media .ph, .tr-reel__slide .ph { width: 100%; height: 100%; background: #121A22; }
+
+.rm-room__media .ph, .pl-media .ph, .th-media .ph, .tr-reel__slide .ph { width: 100%; height: 100%; }
+.pl-media .ph { aspect-ratio: 4 / 3; }
+.th-media .ph { width: 100%; height: 100%; }
+#try .tr-reel__slide .ph { position: absolute; inset: 0; }
+#navigation .nav-phone { font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+#navigation .nav-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; background: var(--color-4); color: #000000; font-size: 12px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+
 #navigation .nav-right { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
 #navigation .nav-links { display: flex; gap: clamp(18px, 3vw, 44px); }
 #navigation .nav-links a { font-size: 13px; }
 #navigation .nav-toggle span, #navigation .nav-close span { display: block; width: 26px; height: 1.5px; background: currentColor; }
 #navigation .nav-toggle { gap: 6px; align-content: center; }
-#navigation .nav-menu { position: fixed; inset: 0; z-index: 60; background: var(--color-2); color: var(--color-3); display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--space-2) var(--space-2); }
+#navigation .nav-menu { position: fixed; inset: 0; z-index: 60; background: #121A22; color: var(--color-3); display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--space-2) var(--space-2); }
 #navigation .nav-menu[hidden] { display: none; }
 #navigation .nav-menu__top { height: var(--space-1); display: flex; align-items: center; justify-content: space-between; }
 #navigation .nav-close { color: var(--color-3); position: relative; }
@@ -161,7 +179,23 @@ html.lenis, html.lenis body { height: auto; }
 #navigation .nav-menu__list { align-self: center; display: grid; gap: 0.1em; font-size: clamp(36px, 6.4vw, 76px); }
 #navigation .nav-menu__list a { font-size: inherit; line-height: 1.12; }
 #navigation .nav-menu__meta { color: var(--color-6); display: flex; flex-wrap: wrap; gap: 8px 32px; }
-@media (max-width: 899px) { #navigation .nav-links { display: none; } }
+#navigation .socials, #footer .socials { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#navigation .socials a, #footer .socials a { display: inline-grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 12px; color: #fff; text-decoration: none; background: transparent; transition: transform .25s ease; }
+#navigation .socials svg, #footer .socials svg { width: 42px; height: 42px; display: block; }
+#navigation .socials a.social--ig, #footer .socials a.social--ig { background: radial-gradient(circle at 30% 108%, #fdf497 0%, #fdf497 8%, #fd5949 42%, #d6249f 58%, #285AEB 90%); }
+#navigation .socials a.social--ig svg, #footer .socials a.social--ig svg { width: 24px; height: 24px; }
+#navigation .nav-menu__foot { display: grid; justify-items: start; gap: 16px; }
+#navigation .nav-menu__socials { color: var(--color-3); }
+#footer .ft-brand__socials { justify-content: center; color: var(--color-3); }
+@media (hover: hover) {
+  #navigation .socials a:hover, #footer .socials a:hover { transform: translateY(-2px); }
+}
+
+@media (max-width: 899px) {
+  #navigation .nav-links { display: none; }
+  #navigation .nav-menu { overflow-y: auto; }
+  #navigation .nav-menu__list { font-size: clamp(28px, 8vw, 42px); }
+}
 }
 </style>
 <style data-8b-part="section:opening">
@@ -196,20 +230,33 @@ html.lenis, html.lenis body { height: auto; }
 #opening .op-room--b .op-room__media { right: auto; width: 40vw; }
 #opening .op-room--b .op-room__media img { object-position: 35% 50%; }
 
-#opening .op-night { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; background: var(--color-2); color: var(--color-3); display: grid; grid-template-columns: 34fr 38fr 28fr; grid-template-rows: auto 1fr auto; padding: calc(var(--space-1) + clamp(28px, 6vh, 64px)) 0 clamp(36px, 8vh, 80px); }
-#opening .op-night > * { position: relative; z-index: 1; }
-#opening .op-night > .op-night__lanes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#opening .op-night { --hero-pos: center center; position: relative; z-index: 2; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; background: #121A22; color: var(--color-3); display: flex; align-items: center; justify-content: center; padding: var(--space-1) var(--space-2) clamp(28px, 6vh, 64px); text-align: center; }
+#opening .op-night > * { position: relative; z-index: 2; }
+#opening .op-night > .op-night__lanes { display: none; }
+#opening .op-night__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #121A22; }
+#opening .op-night__video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center center; pointer-events: none; user-select: none; display: block; background: transparent; }
+#opening .op-night__video--mobile, #opening .op-night__poster--mobile { display: none; }
+#opening .op-night__poster { z-index: 0; display: block; }
+#opening .op-night__video { z-index: 0; }
+#opening .op-night__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgba(18, 26, 34, 0.52) 0%, rgba(18, 26, 34, 0.53) 58%, rgba(18, 26, 34, 0.55) 100%); }
+#opening .op-night__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(920px, 100%); margin-inline: auto; }
+#opening .op-night__video::-webkit-media-controls,
+#opening .op-night__video::-webkit-media-controls-enclosure { display: none !important; }
+#opening .op-night__title { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45); }
 #opening .op-night__rule { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-6); opacity: 0.45; transform-origin: 50% 0; transform: scaleY(var(--rule, 1)); }
 #opening .op-night__rule:nth-child(1) { left: 34%; }
 #opening .op-night__rule:nth-child(2) { left: 72%; }
 #opening .op-night__media { grid-column: 1; grid-row: 1 / 3; position: relative; z-index: 0; margin: 0 var(--space-2) clamp(32px, 6vh, 64px); align-self: start; }
 #opening .op-night__pool { position: absolute; left: 50%; top: 50%; width: 46vw; height: 46vw; margin: -23vw 0 0 -23vw; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--color-4) 42%, color-mix(in oklab, var(--color-4) 50%, transparent) 58%, transparent 74%); pointer-events: none; }
 #opening .op-night__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; }
-#opening .op-night__title { grid-column: 2 / 4; grid-row: 1; padding: 0 var(--space-2); font-size: clamp(40px, 6.2vw, 96px); max-width: 10.5em; text-wrap: balance; }
-#opening .op-night__list { grid-column: 1 / 4; grid-row: 3; display: grid; grid-template-columns: subgrid; }
-#opening .op-night__item { padding: 0 var(--space-2); display: grid; gap: 12px; align-content: start; }
-#opening .op-night__item p { color: var(--color-6); max-width: 26em; }
-#opening .op-night__item .m-link-2 { justify-self: start; }
+#opening .op-night__title { grid-column: auto; grid-row: auto; width: 100%; max-width: 11.2em; margin-inline: auto; padding: 0; font-size: clamp(42px, 5.4vw, 84px); text-align: center; text-wrap: balance; }
+#opening .op-night__list { position: relative; z-index: 3; display: grid; grid-template-columns: 34fr 38fr 28fr; background: var(--color-1); color: var(--color-2); border-top: 1px solid var(--color-2); }
+#opening .op-night__item { padding: clamp(28px, 5vh, 56px) var(--space-2); display: grid; gap: 12px; align-content: start; }
+#opening .op-night__item + .op-night__item { border-left: 1px solid var(--color-2); }
+#opening .op-night__item h3,
+#opening .op-night__item p { text-shadow: none; }
+#opening .op-night__item p { color: var(--color-2); max-width: 26em; }
+#opening .op-night__item .m-link { justify-self: start; }
 
 @media (max-width: 899px) {
   #opening .op-glow { left: -30vw; bottom: auto; top: 30%; width: 110vw; height: 110vw; }
@@ -233,12 +280,14 @@ html.lenis, html.lenis body { height: auto; }
   #opening .op-room--b .op-room__media { width: auto; right: 0; }
   #opening .op-room__strip { width: 16%; height: 40%; }
   #opening .op-room__badge { width: 40px; height: 40px; }
-  #opening .op-night { grid-template-columns: 1fr; grid-template-rows: auto; padding-top: calc(var(--space-1) + 32px); row-gap: 32px; }
-  #opening .op-night__lanes { display: none; }
-  #opening .op-night__title { grid-column: 1; grid-row: auto; font-size: clamp(36px, 10.4vw, 52px); }
+  #opening .op-night { --hero-pos: center center; padding-top: calc(var(--space-1) + 28px); padding-bottom: 36px; }
+  #opening .op-night__bg { background-image: none; background-color: #121A22; }
+  #opening .op-night__shade { background: linear-gradient(to bottom, rgba(18, 26, 34, 0.52) 0%, rgba(18, 26, 34, 0.53) 58%, rgba(18, 26, 34, 0.55) 100%); }
+  #opening .op-night__title { font-size: clamp(38px, 11vw, 56px); max-width: 9.4em; }
   #opening .op-night__media { grid-column: 1; grid-row: auto; margin: 0 var(--space-2); width: 64%; }
   #opening .op-night__pool { width: 104vw; height: 104vw; margin: -52vw 0 0 -52vw; }
-  #opening .op-night__list { grid-column: 1; grid-row: auto; grid-template-columns: 1fr; gap: 28px; }
+  #opening .op-night__list { grid-template-columns: 1fr; }
+  #opening .op-night__item + .op-night__item { border-left: 0; border-top: 1px solid var(--color-2); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #opening .op-col + .op-col::before { animation: op-rule 1s cubic-bezier(.3,.7,.2,1) backwards; }
@@ -248,8 +297,6 @@ html.lenis, html.lenis body { height: auto; }
   #opening .op-room__frame { animation: op-open 1.1s cubic-bezier(.3,.7,.2,1) .05s backwards; }
   #opening .op-room--b .op-room__frame { animation-delay: .18s; }
   #opening .op-btn-wrap { animation: op-disc .9s cubic-bezier(.2,.7,.2,1) .25s backwards; }
-  #opening .op-glow__drift { animation: op-drift 7s ease-in-out infinite alternate; }
-  #opening .op-squiggle-wrap { animation: op-sway 5.5s ease-in-out infinite alternate; }
   #opening .op-day.is-paused .op-glow__drift, #opening .op-day.is-paused .op-squiggle-wrap { animation-play-state: paused; }
 }
 @keyframes op-rule { from { transform: scaleY(0); } }
@@ -258,17 +305,54 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes op-disc { from { transform: scaleY(0.35); } }
 @keyframes op-drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(7vw, -5vh) scale(1.1); } 100% { transform: translate(-3vw, -9vh) scale(0.94); } }
 @keyframes op-sway { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(14px, -10px) rotate(7deg); } }
-}
-</style>
-<style data-8b-part="scene-style:lights-on">
-@layer scenes {
 #opening .op-night__dome, #opening .op-night__ring { display: none; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  #opening .op-night { --hero-pos: center center; }
+}
+@media (min-aspect-ratio: 2 / 1) {
+  #opening .op-night { --hero-pos: center 45%; }
+}
+@media (max-width: 768px) {
+  #opening .op-night__video--desktop, #opening .op-night__poster--desktop { display: none; }
+  #opening .op-night__video--mobile, #opening .op-night__poster--mobile { display: block; object-position: center 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #opening .op-night__video,
+  #opening .op-night__video--desktop,
+  #opening .op-night__video--mobile { display: none; }
+}
+#opening .op-night__line { display: block; }
+#opening .op-night__cta { display: flex; flex-flow: row nowrap; align-items: stretch; justify-content: center; gap: 12px; width: 100%; margin-top: clamp(28px, 5vh, 48px); padding: 0; }
+#opening .op-night__cta .m-btn { flex: 0 1 auto; min-width: 0; width: auto; height: 52px; min-height: 52px; padding: 0 22px; border: 1px solid #fff; border-radius: 0; background: transparent; color: #fff; white-space: nowrap; isolation: auto; transition: background-color .35s, color .35s, border-color .35s; }
+#opening .op-night__cta .m-btn::before,
+#opening .op-night__cta .m-btn::after { content: none; display: none; }
+#opening .op-night__cta .op-night__call { background: var(--color-4); border-color: var(--color-4); color: #fff; }
+@media (hover: hover) {
+  #opening .op-night__cta .m-btn:hover { background: #fff; color: var(--color-2); border-color: #fff; }
+  #opening .op-night__cta .m-btn:hover::before,
+  #opening .op-night__cta .m-btn:hover::after { transform: none; }
+}
+@media (max-width: 899px) {
+  #opening .op-night__cta { flex-direction: row; gap: 10px; margin-top: 28px; }
+  #opening .op-night__cta .m-btn { height: 46px; min-height: 46px; padding: 0 14px; font-size: 13px; }
+}
+@media (max-width: 420px) {
+  #opening .op-night__cta { gap: 8px; }
+  #opening .op-night__cta .m-btn { padding: 0 10px; font-size: 12px; }
+}
+@media (max-width: 768px) {
+  #opening .op-night { align-items: flex-start; justify-content: flex-start; padding-top: calc(var(--space-1) + 18px); padding-bottom: 28px; }
+  #opening .op-night__copy { justify-content: flex-start; }
+  #opening .op-night__cta { margin-top: 16px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  #opening .op-night.is-dusk .op-night__dome, #opening .op-night.is-dusk .op-night__ring { display: block; position: absolute; left: 0; width: 100%; height: 44vh; top: -22vh; border-radius: 50%; pointer-events: none; }
-  #opening .op-night.is-dusk .op-night__dome { background: var(--color-2); }
-  #opening .op-night.is-dusk .op-night__ring { border: 1px solid var(--color-2); top: calc(-22vh - 14px); }
-  #opening .op-night.is-dusk .op-night__dome, #opening .op-night.is-dusk .op-night__ring { z-index: 0; }
-  @media (max-width: 899px) { #opening .op-night.is-dusk .op-night__dome { height: 24vh; top: -12vh; } #opening .op-night.is-dusk .op-night__ring { height: 24vh; top: calc(-12vh - 10px); } }
+  #opening .op-night__rule { animation: op-rule 1.1s cubic-bezier(.3, .7, .2, 1) backwards; }
+  #opening .op-night__rule:nth-child(2) { animation-delay: .1s; }
+  #opening .op-night__title { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
+  #opening .op-night__media img { animation: op-open 1.1s cubic-bezier(.3, .7, .2, 1) .1s backwards; }
+  #opening .op-night__item { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+  #opening .op-night__item:nth-child(2) { animation-delay: .38s; }
+  #opening .op-night__item:nth-child(3) { animation-delay: .46s; }
 }
 }
 </style>
@@ -287,11 +371,31 @@ html.lenis, html.lenis body { height: auto; }
 #rooms .rm-room__link { display: inline-block; margin-top: 14px; }
 #rooms .rm-room__squiggle { position: absolute; right: 12%; top: calc(var(--space-1) + clamp(24px, 6vh, 60px)); width: 76px; height: 34px; fill: none; stroke: var(--color-2); stroke-width: 1.1; stroke-linecap: round; }
 #rooms .rm-room__strip { position: absolute; left: 0; bottom: 0; width: 13%; height: 30%; background: linear-gradient(to top, var(--color-4) 30%, transparent); transform-origin: 50% 100%; }
-#rooms .rm-room__media { position: absolute; left: 13%; right: 0; bottom: 0; height: 44%; overflow: hidden; background: var(--color-5); }
-#rooms .rm-room__media img { width: 100%; height: 100%; object-fit: cover; }
+#rooms .rm-room__media { position: absolute; left: 13%; right: 0; bottom: 0; height: 44%; overflow: hidden; background: #121A22; }
+#rooms .rm-room__media img, #rooms .rm-room__media .ph { width: 100%; height: 100%; object-fit: cover; }
 #rooms .rm-end { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(20px, 4vh, 36px); padding-bottom: clamp(40px, 8vh, 80px); }
 #rooms .rm-end .m-text-2 { font-size: clamp(36px, 3.8vw, 56px); max-width: 7em; }
 #rooms .rm-end p { max-width: 22em; }
+#more { background: var(--color-1); color: var(--color-2); padding: clamp(72px, 12vh, 132px) var(--space-2); border-top: 1px solid var(--color-2); }
+#more .more-kicker { display: block; margin-bottom: 18px; color: var(--color-4); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+#more .more-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 28em); gap: 20px var(--space-2); align-items: end; margin-bottom: clamp(40px, 6vh, 72px); }
+#more .more-head h2 { font-size: clamp(36px, 4.2vw, 64px); font-weight: 300; letter-spacing: -.03em; line-height: 1.08; max-width: 8em; }
+#more .more-head p { color: var(--color-5); max-width: 34em; }
+#more .more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); border-left: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); }
+#more .more-item { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 148px; padding: 26px 22px 28px; text-decoration: none; border-right: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); }
+#more .more-num { color: var(--color-4); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
+#more .more-name { font-size: clamp(18px, 1.45vw, 22px); font-weight: 400; letter-spacing: -.015em; line-height: 1.3; }
+@media (hover:hover) { #more .more-item:hover { background: var(--color-3); } }
+#more .more-foot { margin-top: 28px; }
+@media (max-width: 899px) {
+  #more .more-head { grid-template-columns: 1fr; }
+  #more .more-grid { grid-template-columns: 1fr 1fr; }
+  #more .more-item { min-height: 120px; }
+}
+@media (max-width: 560px) {
+  #more .more-grid { grid-template-columns: 1fr; }
+  #more .more-item { min-height: 0; flex-direction: row; align-items: baseline; gap: 18px; }
+}
 @media (max-width: 899px) {
   #rooms .rm-track { grid-template-columns: 1fr; }
   #rooms .rm-col { border-left: 0; min-height: 0; padding-top: 44px; padding-bottom: 36px; }
@@ -299,19 +403,6 @@ html.lenis, html.lenis body { height: auto; }
   #rooms .rm-room__squiggle { top: 52px; right: 8%; }
   #rooms .rm-room__media { height: 52%; }
   #rooms .rm-room__strip { height: 34%; }
-}
-}
-</style>
-<style data-8b-part="scene-style:rooms">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  #rooms.is-track { overflow: hidden; }
-  #rooms.is-track .rm-track { display: flex; flex-wrap: nowrap; width: max-content; height: 100vh; height: 100svh; }
-  #rooms.is-track .rm-col { flex: none; width: 34vw; height: 100%; min-height: 0; border-bottom: 0; border-left: 1px solid var(--color-2); }
-  #rooms.is-track .rm-col:first-child { border-left: 0; }
-  @media (max-width: 899px) {
-    #rooms.is-track .rm-col { width: 86vw; padding-top: calc(var(--space-1) + 24px); }
-  }
 }
 }
 </style>
@@ -340,27 +431,13 @@ html.lenis, html.lenis body { height: auto; }
 }
 }
 </style>
-<style data-8b-part="scene-style:collection">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  #collection.is-index .cl-list { padding-right: calc(40% + var(--space-2)); }
-  #collection.is-index .cl-row { grid-template-columns: minmax(0, 1fr); min-height: 58vh; position: static; }
-  #collection.is-index .cl-row__text, #collection.is-index .cl-row__meta { grid-column: 1; grid-row: auto; }
-  #collection.is-index .cl-row__name { position: relative; }
-  #collection.is-index .cl-row__lamp { display: block; position: absolute; left: calc(-1 * var(--space-2)); top: 0; width: 6px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
-  #collection.is-index .cl-shot { position: absolute; top: 0; bottom: 0; right: 0; width: 40%; pointer-events: none; }
-  #collection.is-index .cl-shot__stick { position: sticky; top: calc(var(--space-1) + 6vh); height: calc(100vh - var(--space-1) - 14vh); aspect-ratio: auto; background: transparent; }
-  #collection.is-rows .cl-row__lamp { display: block; position: absolute; left: -14px; top: 0; width: 4px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
-}
-}
-</style>
 <style data-8b-part="section:plans">
 @layer sections {
 #plans { position: relative; display: grid; grid-template-columns: 34fr 66fr; border-top: 1px solid var(--color-2); }
 #plans .pl-head { padding: clamp(64px, 12vh, 130px) var(--space-2) clamp(48px, 8vh, 90px); }
 #plans .pl-head p { margin-top: clamp(18px, 4vh, 36px); max-width: 24em; }
 #plans .pl-media { margin-top: clamp(28px, 6vh, 56px); }
-#plans .pl-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+#plans .pl-media img, #plans .pl-media .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 #plans .pl-body { border-left: 1px solid var(--color-2); padding: clamp(64px, 12vh, 130px) 0 clamp(48px, 8vh, 90px); display: flex; flex-direction: column; }
 #plans .pl-step { position: relative; display: grid; grid-template-columns: clamp(80px, 11vw, 160px) minmax(0, 1fr); gap: 8px var(--space-2); padding: clamp(26px, 5vh, 48px) var(--space-2); }
 #plans .pl-step + .pl-step::before, #plans .pl-step:first-child::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-2); transform: scaleX(var(--rule, 1)); transform-origin: 0 50%; }
@@ -409,7 +486,24 @@ html.lenis, html.lenis body { height: auto; }
 #try .tr-stage { grid-column: 2 / 4; grid-row: 1; position: relative; border-left: 1px solid var(--color-2); min-height: min(78vh, 760px); }
 #try .tr-strip { position: absolute; left: 0; bottom: 0; width: 7%; height: 40%; background: linear-gradient(to top, var(--color-4) 30%, transparent); }
 #try .tr-media { position: absolute; left: 7%; right: 0; top: clamp(64px, 12vh, 130px); bottom: 0; margin: 0; overflow: hidden; background: var(--color-5); }
-#try .tr-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+#try .tr-reel { background: #121A22; }
+#try .tr-reel__track { display: flex; gap: 10px; height: 100%; padding: 0; margin: 0; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+#try .tr-reel__track::-webkit-scrollbar { display: none; }
+#try .tr-reel__slide { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 9 / 16; margin: 0; overflow: hidden; background: #121A22; scroll-snap-align: start; cursor: pointer; opacity: .42; transition: opacity .6s cubic-bezier(.3, .7, .2, 1); }
+#try .tr-reel__slide.is-current, #try .tr-reel__slide.is-visible { opacity: 1; }
+#try .tr-reel__slide video, #try .tr-reel__slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s cubic-bezier(.3, .7, .2, 1); }
+#try .tr-reel__slide.is-visible img { transform: scale(1); }
+#try .tr-reel__slide.is-visible video { transform: scale(1); }
+#try .tr-reel__slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+#try .tr-reel__slide figcaption span { display: block; margin-bottom: 4px; color: rgba(255, 255, 255, .6); font-size: 11px; }
+#try .tr-reel__bar { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 3px; background: var(--color-4); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+#try .tr-reel__ui { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+#try .tr-reel__count { margin-right: 8px; padding: 0 12px; height: 44px; display: inline-flex; align-items: center; background: rgba(14, 14, 14, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 12px; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+#try .tr-reel__btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(255, 255, 255, .7); border-radius: 0; background: rgba(14, 14, 14, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+#try .tr-reel__btn svg { width: 18px; height: 18px; }
+#try .tr-reel__btn:focus-visible, #try .tr-reel__slide:focus-visible { outline: 2px solid var(--color-4); outline-offset: -2px; }
+@media (hover: hover) { #try .tr-reel__btn:hover { background: var(--color-4); border-color: var(--color-4); } #try .tr-reel__slide:hover { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #try .tr-reel__track { scroll-behavior: auto; } #try .tr-reel__slide, #try .tr-reel__slide video { transition: none; transform: none; } }
 #try .tr-days { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: subgrid; border-top: 1px solid var(--color-2); }
 #try .tr-day { position: relative; padding: clamp(28px, 5vh, 52px) var(--space-2) clamp(40px, 8vh, 80px); display: grid; gap: 14px; align-content: start; }
 #try .tr-day + .tr-day { border-left: 1px solid var(--color-2); }
@@ -421,6 +515,8 @@ html.lenis, html.lenis body { height: auto; }
   #try .tr-intro { padding-bottom: 32px; }
   #try .tr-stage { grid-column: 1; grid-row: 2; border-left: 0; min-height: 0; height: 118vw; }
   #try .tr-media { top: 0; left: 12%; }
+  #try .tr-reel__ui { right: 12px; top: 14px; bottom: auto; }
+  #try .tr-reel__count { margin-right: 4px; }
   #try .tr-strip { width: 12%; }
   #try .tr-days { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; }
   #try .tr-day + .tr-day { border-left: 0; border-top: 1px solid var(--color-2); }
@@ -436,10 +532,11 @@ html.lenis, html.lenis body { height: auto; }
 #repairs .rp-text p { margin-top: clamp(18px, 4vh, 36px); max-width: 24em; }
 #repairs .rp-price { color: var(--color-5); }
 #repairs .rp-text .m-btn { margin-top: clamp(26px, 5vh, 48px); }
-#repairs .rp-frame { position: relative; margin: 0 var(--space-2); overflow: hidden; aspect-ratio: 4 / 5; align-self: start; background: var(--color-5); }
-#repairs .rp-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#repairs .rp-before { filter: grayscale(1) brightness(0.78) contrast(0.92); }
-#repairs .rp-after, #repairs .rp-after__in { position: absolute; inset: 0; overflow: hidden; }
+#repairs .rp-area { margin: 0 var(--space-2); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+#repairs .rp-area__kicker { margin: 0 0 8px; color: var(--color-4); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+#repairs .rp-cities { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); }
+#repairs .rp-cities li { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid color-mix(in oklab, var(--color-2) 16%, transparent); font-size: clamp(22px, 2vw, 30px); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; }
+#repairs .rp-cities span { color: var(--color-4); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
 #repairs .rp-line { display: none; }
 #repairs .rp-steps { position: relative; display: grid; grid-auto-rows: 1fr; align-self: stretch; }
 #repairs .rp-step { --lit: 1; position: relative; padding: 0 var(--space-2) 18px; display: grid; gap: 6px; align-content: start; color: color-mix(in oklab, var(--color-2) calc(var(--lit) * 100%), var(--color-5)); }
@@ -449,13 +546,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 899px) {
   #repairs { grid-template-columns: 1fr; row-gap: 36px; }
   #repairs .rp-steps { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; row-gap: 22px; }
-}
-}
-</style>
-<style data-8b-part="scene-style:repairs">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  #repairs.is-restoring .rp-line { display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-4); pointer-events: none; z-index: 2; }
 }
 }
 </style>
@@ -489,7 +579,7 @@ html.lenis, html.lenis body { height: auto; }
 #thursdays .th-ring { position: absolute; inset: -18px; border: 1px solid var(--color-6); border-radius: 50%; }
 #thursdays .th-ring--b { inset: -18px -18px -40px; }
 #thursdays .th-media { position: absolute; inset: 0; margin: 0; clip-path: ellipse(50% 50% at 50% 50%); }
-#thursdays .th-media img { width: 100%; height: 100%; object-fit: cover; }
+#thursdays .th-media img, #thursdays .th-media .ph { width: 100%; height: 100%; object-fit: cover; }
 #thursdays .th-info { grid-column: 3; grid-row: 2; align-self: end; justify-self: end; display: grid; gap: 14px; max-width: 24em; }
 #thursdays .th-info .m-text-3 { color: var(--color-6); }
 #thursdays .th-info a { justify-self: start; }
@@ -532,87 +622,258 @@ html.lenis, html.lenis body { height: auto; }
 <style data-8b-part="section:footer">
 @layer sections {
 #footer { background: var(--color-2); color: var(--color-3); padding: clamp(64px, 11vh, 120px) var(--space-2) 28px; overflow: hidden; }
-#footer .ft-cols { display: grid; grid-template-columns: 34fr 38fr 28fr; gap: 28px var(--space-2); color: var(--color-6); }
+#footer .ft-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--space-2); color: var(--color-6); }
 #footer .ft-cols ul, #footer .ft-reach { display: grid; gap: 6px; justify-items: start; }
 #footer .ft-cols h2 { color: var(--color-3); margin-bottom: 12px; }
-#footer .ft-mark { margin-top: clamp(48px, 8vh, 96px); display: flex; justify-content: center; font-size: 16px; line-height: 1; letter-spacing: 0; white-space: normal; pointer-events: none; }
-#footer .ft-mark img { width: min(240px, 64vw); height: auto; max-width: 100%; }
+#footer .ft-brand { margin-top: clamp(48px, 8vh, 96px); display: grid; justify-items: center; gap: 18px; text-align: center; }
+#footer .ft-brand__name { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin: 0; color: var(--color-3); font-size: clamp(22px, 3.2vw, 40px); font-weight: 300; letter-spacing: -.03em; line-height: 1.1; }
+#footer .ft-brand__bar { width: 1px; height: .85em; background: var(--color-4); }
+#footer .ft-brand__reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0; }
 #footer .ft-meta { margin-top: 32px; padding-top: 18px; border-top: 1px solid color-mix(in oklab, var(--color-6) 40%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--color-6); }
 @media (max-width: 899px) { #footer .ft-cols { grid-template-columns: 1fr; } }
 }
 </style>
-<style data-8b-part="rework-first-screen">
-#opening .op-night__cta { grid-column: 2 / 4; grid-row: 2; align-self: start; padding: clamp(26px, 5vh, 52px) var(--space-2) 0; }
-#opening .op-night__cta .m-btn { min-width: 15.5em; min-height: 4.6em; }
-@media (max-width: 899px) {
-  #opening .op-night__cta { grid-column: 1; grid-row: auto; padding-top: 0; }
-  #opening .op-night__cta .m-btn { min-width: 0; width: 12.5em; min-height: 4em; }
+<style data-8b-part="motion">
+@layer scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-8b-live] [data-8b-motion~="rise"] > * { animation-name: motion-rise--translate, motion-rise--opacity; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="rise"].is-in > * { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="rule"] { animation-name: motion-rule---rule; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-live] [data-8b-motion~="rule"].is-in { animation-play-state: running; }
+[data-8b-live] #try .tr-media, [data-8b-live] #contact { overflow-x: clip; overflow-y: clip; }
+[data-8b-live] [data-8b-motion~="switchOn"] { view-timeline: --motion-switchon block; view-timeline-inset: 0; animation-name: motion-switchon-filter; animation-timeline: --motion-switchon; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] [data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; animation-name: motion-glow-scale, motion-glow-opacity; animation-timeline: --motion-glow; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes motion-rise--translate { 0% { translate: 0px 26px; } 100% { translate: 0px 0px; } }
+@keyframes motion-rise--opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes motion-rule---rule { 0% { --rule: 0; } 100% { --rule: 1; } }
+@keyframes motion-switchon-filter { 0% { filter: brightness(0.42) grayscale(0.85); } 100% { filter: brightness(1) grayscale(0); } }
+@keyframes motion-glow-scale { 0% { scale: 0.35; } 100% { scale: 1; } }
+@keyframes motion-glow-opacity { 0% { opacity: 0.3; } 100% { opacity: 1; } }
 }
+</style>
+<style data-8b-part="scene:opening">
+@layer scenes {
+[data-8b-live] #opening .op-glow__drift, [data-8b-live] #opening .op-night__pool { animation: op-drift 7s ease-in-out infinite alternate; }
+[data-8b-live] #opening .op-squiggle-wrap { animation: op-sway 5.5s ease-in-out infinite alternate; }
+}
+</style>
+<style data-8b-part="scene:rooms">
+@property --rooms-lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rooms-dash-off { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@layer scenes {
+[data-8b-live] #rooms { overflow: clip; margin-bottom: var(--rooms-pin, 0px); view-timeline: --rooms-t block; view-timeline-inset: 0; animation-name: rooms-pin; animation-timeline: --rooms-t; animation-range: cover 100vh cover calc(100vh + var(--rooms-pin, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #rooms .rm-track { display: flex; flex-wrap: nowrap; width: max-content; height: 100vh; height: 100svh; animation-name: rooms-slide; animation-timeline: --rooms-t; animation-range: cover 100vh cover calc(100vh + var(--rooms-pin, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #rooms .rm-col { flex: none; width: 34vw; height: 100%; min-height: 0; border-bottom: 0; border-left: 1px solid var(--color-2); }
+[data-8b-live] #rooms .rm-col:first-child { border-left: 0; }
+[data-8b-live] #rooms .rm-room { animation-name: rooms-lit; animation-timeline: --rooms-t; animation-range: cover calc(100vh + var(--rooms-from, 0px)) cover calc(100vh + var(--rooms-to, 1px)); animation-timing-function: linear; animation-fill-mode: both; --rooms-on: min(1, calc(var(--rooms-lit) * 1.2)); }
+[data-8b-live] #rooms .rm-room__strip { scale: 1 var(--rooms-on); }
+[data-8b-live] #rooms .rm-room__media img { filter: brightness(calc(0.42 + 0.58 * var(--rooms-on))) grayscale(calc(0.85 - 0.85 * var(--rooms-on))); }
+[data-8b-live] #rooms .rm-room__squiggle path { --rooms-dash-off: calc(1px * var(--rooms-dash) * (0.5 - 4 * pow(min(var(--rooms-lit), 0.5), 3) + pow(2 - 2 * max(var(--rooms-lit), 0.5), 3) / 2)); stroke-dasharray: var(--rooms-dash); stroke-dashoffset: var(--rooms-dash-off); }
+@keyframes rooms-pin { 0% { translate: 0px 0px; } 100% { translate: 0px var(--rooms-pin, 0px); } }
+@keyframes rooms-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--rooms-travel, 0px)) 0px; } }
+@keyframes rooms-lit { 0% { --rooms-lit: var(--rooms-lit-from, 0); } 100% { --rooms-lit: 1; } }
+@media (max-width: 899px) {
+  [data-8b-live] #rooms .rm-col { width: 86vw; padding-top: calc(var(--space-1) + 24px); }
+}
+}
+</style>
+<style data-8b-part="scene:collection">
+@layer scenes {
 @media (prefers-reduced-motion: no-preference) {
-  #opening .op-night__rule { animation: op-rule 1.1s cubic-bezier(.3, .7, .2, 1) backwards; }
-  #opening .op-night__rule:nth-child(2) { animation-delay: .1s; }
-  #opening .op-night__title { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
-  #opening .op-night__cta .m-btn { animation: op-disc .9s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
-  #opening .op-night__media img { animation: op-open 1.1s cubic-bezier(.3, .7, .2, 1) .1s backwards; }
-  #opening .op-night__pool { animation: op-drift 7s ease-in-out infinite alternate; }
-  #opening .op-night__item { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
-  #opening .op-night__item:nth-child(2) { animation-delay: .38s; }
-  #opening .op-night__item:nth-child(3) { animation-delay: .46s; }
-}</style>
-<meta name="geo.region" content="US-IN">
-<meta name="geo.placename" content="Greater Indianapolis Area, Indiana">
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-list { padding-right: calc(40% + var(--space-2)); }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-row { grid-template-columns: minmax(0, 1fr); min-height: 58vh; position: static; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-row__text, [data-8b-live]  #collection .cl-row__meta { grid-column: 1; grid-row: auto; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-row__name { position: relative; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-row__lamp { display: block; position: absolute; left: calc(-1 * var(--space-2)); top: 0; width: 6px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-shot { position: absolute; top: 0; bottom: 0; right: 0; width: 40%; pointer-events: none; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #collection .cl-shot__stick { position: sticky; top: calc(var(--space-1) + 6vh); height: calc(100vh - var(--space-1) - 14vh); aspect-ratio: auto; background: transparent; }
+}
+  @media (max-width: 899px) {
+  [data-8b-live] #collection .cl-row__lamp { display: block; position: absolute; left: -14px; top: 0; width: 4px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
+}
+}
+}
+@layer scenes {
+[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
+[data-8b-live] #collection .cl-list > li { view-timeline: --collection-item block; view-timeline-inset: 0; }
+[data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-name: collection-span-cl-row-lamp-scale; animation-timeline: --collection-item; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes collection-span-cl-row-lamp-scale { 0% { scale: 1 0; } 26.3158% { scale: 1; } 78.9474% { scale: 1; } 100% { scale: 1 0; } }
+@keyframes collection-div-cl-shot-move-translate { 0% { translate: 0px 100%; } 100% { translate: 0px 0px; } }
+@keyframes collection-div-cl-shot-move-img-translate { 0% { translate: 0px -100%; } 100% { translate: 0px 0px; } }
+@media (min-width: 900px) {
+  [data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 15.6vh) cover calc(100% - 30vh); }
+  [data-8b-live] #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move, [data-8b-live] #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 18vh cover calc(30% + 3.6vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 5.85vh) cover calc(100% - 35vh); }
+  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move, [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 8vh cover calc(30% - 4.9vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+}
+}
+</style>
+<style data-8b-part="scene:makers">
+@property --makers-heat { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer scenes {
+[data-8b-live] #makers .mk-list > li { view-timeline: --makers-row block; view-timeline-inset: 0; animation-name: makers-heat; animation-timeline: --makers-row; animation-range: cover calc(50% - 40vh) cover calc(50% + 40vh); animation-fill-mode: both; --heat: var(--makers-heat); }
+[data-8b-live] #makers .mk-name { transform-origin: 0 50%; scale: calc(1 + (var(--makers-wide, 1.09) - 1) * var(--makers-heat)) 1; -webkit-text-stroke: calc(0.05em * var(--makers-heat)) currentColor; }
+@keyframes makers-heat { 0% { --makers-heat: 0; animation-timing-function: linear(0, 0.0073, 0.028, 0.0607, 0.104, 0.1563, 0.216, 0.2817, 0.352, 0.4253, 0.5, 0.5748, 0.648, 0.7183, 0.784, 0.8438, 0.896, 0.9392, 0.972, 0.9928, 1); } 50% { --makers-heat: 1; animation-timing-function: linear(0, 0.0073, 0.028, 0.0607, 0.104, 0.1563, 0.216, 0.2817, 0.352, 0.4253, 0.5, 0.5748, 0.648, 0.7183, 0.784, 0.8438, 0.896, 0.9392, 0.972, 0.9928, 1); } 100% { --makers-heat: 0; } }
+}
+</style>
+<style data-8b-part="scene:repairs">
+@property --repairs-lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #repairs .rp-line { display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-4); pointer-events: none; z-index: 2; }
+}
+}
+@layer scenes {
+[data-8b-live] #repairs .rp-line { right: auto; width: var(--repairs-line-width); top: var(--repairs-line-top); left: var(--repairs-line-left); }
+[data-8b-live] #repairs { timeline-scope: --repairs-t1; }
+[data-8b-live] #repairs .rp-frame { view-timeline: --repairs-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #repairs .rp-after, [data-8b-live] #repairs .rp-after__in, [data-8b-live] #repairs .rp-line, [data-8b-live] #repairs .rp-steps > li { animation-timeline: --repairs-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #repairs .rp-after { animation-name: repairs-div-rp-after-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
+[data-8b-live] #repairs .rp-after__in { animation-name: repairs-div-rp-after-in-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
+[data-8b-live] #repairs .rp-line { animation-range: cover 28vh cover calc(97.0874% - 39.9612vh), cover 28vh cover calc(100% - 42vh); transform: none; }
+[data-8b-live] #repairs .rp-steps > li { animation-name: repairs-li-rp-step---lit; animation-range: cover calc(4.3689% + 24.2719% * var(--i) + 24.9417vh - 16.9902vh * var(--i)) cover calc(14.0777% + 24.2718% * var(--i) + 18.1456vh - 16.9903vh * var(--i)); --lit: var(--repairs-lit); }
+@keyframes repairs-div-rp-after-translate { 0% { translate: 0px -100%; } 100% { translate: 0px 0px; } }
+@keyframes repairs-div-rp-after-in-translate { 0% { translate: 0px 100%; } 100% { translate: 0px 0px; } }
+@keyframes repairs-span-rp-line-translate { 0% { translate: 0px 0px; } 100% { translate: 0px var(--repairs-line-travel); } }
+@keyframes repairs-span-rp-line-opacity { 0% { opacity: 1; } 94.1748% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes repairs-li-rp-step---lit { 0% { --repairs-lit: 0; } 0.002% { --repairs-lit: 0.001; } 99.998% { --repairs-lit: 0.999; } 100% { --repairs-lit: 1; } }
+[data-8b-live] #repairs .rp-line { animation-name: repairs-span-rp-line-translate, repairs-span-rp-line-opacity; }
+}
+</style>
+<style data-8b-part="scene:thursdays">
+@layer scenes {
+[data-8b-live] #thursdays { timeline-scope: --thursdays-t1; overflow-x: clip; overflow-y: clip; }
+[data-8b-live] #thursdays .th-disc { view-timeline: --thursdays-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #thursdays .th-media { animation-name: thursdays-figure-th-media-clippath; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+[data-8b-live] #thursdays .th-media > img { animation-name: thursdays-figure-th-media-img-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #thursdays .th-ring--a, [data-8b-live] #thursdays .th-ring--b { animation-name: thursdays-span-th-ring-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
+[data-8b-live] #thursdays .th-line--a, [data-8b-live] #thursdays .th-line--b { animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(35% + 1vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes thursdays-figure-th-media-clippath { 0% { clip-path: ellipse(50% 5% at 50% 50%); } 100% { clip-path: ellipse(50% 50% at 50% 50%); } }
+@keyframes thursdays-figure-th-media-img-scale { 0% { scale: 1.3; } 100% { scale: 1; } }
+@keyframes thursdays-span-th-ring-scale { 0% { scale: 1 0.1; } 100% { scale: 1; } }
+@keyframes thursdays-span-th-line-translate-d { 0% { translate: 12vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes thursdays-span-th-line-translate-m { 0% { translate: 6.716% 0px; } 100% { translate: 0px 0px; } }
+@keyframes thursdays-span-th-line-translate-2-d { 0% { translate: -12vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes thursdays-span-th-line-translate-2-m { 0% { translate: -6vw 0px; } 100% { translate: 0px 0px; } }
+@media (min-width: 900px) {
+  [data-8b-live] #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-d; }
+  [data-8b-live] #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-d; }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-m; }
+  [data-8b-live] #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-m; }
+}
+}
+</style>
+<style data-8b-part="scene:sign">
+@property --footer-sign { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer scenes {
+[data-8b-live] #footer .ft-mark { animation: none; scale: none; -webkit-text-stroke: 0; transform: none; }
+[data-8b-live] #footer { overflow-x: clip; overflow-y: clip; }
+@keyframes footer-p-ft-mark---sign { 0% { --footer-sign: 0; } 100% { --footer-sign: 1; } }
+}
+</style>
+<script data-8b-part="motion-gate">
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
+</script>
+
+<meta name="geo.region" content="US-CA">
+<meta name="geo.placename" content="Sylmar, California">
+<link rel="canonical" href="https://plumbmaniacs.com/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": [
-    "HomeAndConstructionBusiness",
+    "Plumber",
     "LocalBusiness"
   ],
-  "name": "502 Pro Remodel JC",
-  "alternateName": "502 Pro Remodel JC",
-  "description": "Home remodeling contractor serving the Greater Indianapolis Area, Indiana. Kitchen remodeling, bathroom renovation, basement finishing, outdoor living, siding installation and more.",
-  "url": "https://broshomerjc.com/",
-  "telephone": "+1-317-717-2197",
-  "email": "502ProRemodel@gmail.com",
-  "foundingDate": "2009",
-  "slogan": "Excellence in Every Detail / Quality is Our Speciality",
+  "name": "PlumbManiacs Inc.",
+  "alternateName": "PlumbManiacs",
+  "description": "Family-owned residential and commercial plumbing company in Sylmar, CA, serving Los Angeles and Southern California. Open 24/7. Licensed & Insured.",
+  "url": "https://plumbmaniacs.com/",
+  "telephone": "+1-866-611-9238",
+  "email": "plumbmaniacs1@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15071 Polk Street",
+    "addressLocality": "Sylmar",
+    "addressRegion": "CA",
+    "postalCode": "91342",
+    "addressCountry": "US"
+  },
+  "slogan": "We're Maniacs for Perfect Plumbing!",
   "areaServed": [
     {
       "@type": "City",
-      "name": "Indianapolis",
-      "addressRegion": "IN",
+      "name": "Los Angeles",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "San Fernando Valley"
+    },
+    {
+      "@type": "City",
+      "name": "Santa Clarita",
+      "addressRegion": "CA",
       "addressCountry": "US"
     },
     {
       "@type": "City",
-      "name": "Carmel",
-      "addressRegion": "IN",
+      "name": "Burbank",
+      "addressRegion": "CA",
       "addressCountry": "US"
     },
     {
       "@type": "City",
-      "name": "Fishers",
-      "addressRegion": "IN",
+      "name": "Glendale",
+      "addressRegion": "CA",
       "addressCountry": "US"
     },
     {
       "@type": "City",
-      "name": "Noblesville",
-      "addressRegion": "IN",
+      "name": "Pasadena",
+      "addressRegion": "CA",
       "addressCountry": "US"
     },
     {
       "@type": "City",
-      "name": "Westfield",
-      "addressRegion": "IN",
+      "name": "Sylmar",
+      "addressRegion": "CA",
       "addressCountry": "US"
     },
     {
-      "@type": "City",
-      "name": "Zionsville",
-      "addressRegion": "IN",
-      "addressCountry": "US"
+      "@type": "AdministrativeArea",
+      "name": "Southern California"
     }
   ],
   "openingHoursSpecification": [
@@ -623,89 +884,100 @@ html.lenis, html.lenis body { height: auto; }
         "Tuesday",
         "Wednesday",
         "Thursday",
-        "Friday"
+        "Friday",
+        "Saturday",
+        "Sunday"
       ],
-      "opens": "07:00",
-      "closes": "18:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "08:00",
-      "closes": "14:00"
+      "opens": "00:00",
+      "closes": "23:59"
     }
   ],
+  "hasCredential": "#1143262",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Home Remodeling Services",
+    "name": "Plumbing Services",
     "itemListElement": [
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Kitchen Remodeling",
-          "url": "/services/kitchen-remodeling/"
+          "name": "Emergency Plumbing 24/7",
+          "url": "https://plumbmaniacs.com/services/emergency-plumbing/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Bathroom Renovation",
-          "url": "/services/bathroom-renovation/"
+          "name": "Drain Cleaning & Unclogging",
+          "url": "https://plumbmaniacs.com/services/drain-cleaning/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Basement Finishing",
-          "url": "/services/basement-finishing/"
+          "name": "Leak Detection & Repair",
+          "url": "https://plumbmaniacs.com/services/leak-detection-repair/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Outdoor Living",
-          "url": "/services/outdoor-living/"
+          "name": "Pipe Repair & Replacement",
+          "url": "https://plumbmaniacs.com/services/pipe-repair-replacement/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Siding Installation",
-          "url": "/services/siding-installation/"
+          "name": "Whole House Repipe",
+          "url": "https://plumbmaniacs.com/services/whole-house-repipe/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Water Heater Installation & Repair",
+          "url": "https://plumbmaniacs.com/services/water-heater-services/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Sewer Line Repair",
+          "url": "https://plumbmaniacs.com/services/sewer-line-repair/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pipe Lining",
+          "url": "https://plumbmaniacs.com/services/pipe-lining/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Plumbing System Installation & Maintenance",
+          "url": "https://plumbmaniacs.com/services/plumbing-installation-maintenance/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Residential & Commercial Plumbing",
+          "url": "https://plumbmaniacs.com/services/residential-commercial-plumbing/"
         }
       }
     ]
-  },
-  "knowsAbout": [
-    "Kitchen Remodeling",
-    "Bathroom Renovation",
-    "Basement Finishing",
-    "Outdoor Living",
-    "Siding Installation",
-    "Roofing",
-    "Drywall",
-    "Floor Painting",
-    "Home Additions",
-    "Exterior Work",
-    "Concrete"
-  ],
-  "review": {
-    "@type": "Review",
-    "reviewBody": "502 Pro Remodel JC transformed our outdated kitchen into a modern masterpiece. The attention to detail was incredible, and they finished on time and within budget. Truly exceptional work.",
-    "author": {
-      "@type": "Person",
-      "name": "Michael Thompson"
-    },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": "5",
-      "bestRating": "5"
-    }
   }
 }
 </script>
@@ -714,33 +986,41 @@ html.lenis, html.lenis body { height: auto; }
 <!-- navigation: white top bar: wordmark, five section links and a menu button that opens a full-screen overlay with seven links; hides on scroll down -->
 <header id="navigation" data-8b-section="navigation">
   <nav class="nav-bar" aria-label="Main">
-    <a class="nav-mark" href="#opening" aria-label="502 Pro Remodel JC, back to the top"><img src="img/logo%20502.jpeg" alt="502 Pro Remodel JC"></a>
+    <a class="nav-mark" href="#opening" aria-label="PlumbManiacs, back to the top"><span class="nav-logo-text">PlumbManiacs</span></a>
     <div class="nav-right">
       <ul class="nav-links" data-8b-items=":scope > li">
         <li><a class="m-link m-text-3" href="#rooms">Services</a></li>
-        <li><a class="m-link m-text-3" href="#collection">Projects</a></li>
+        <li><a class="m-link m-text-3" href="#try">Why Us</a></li>
         <li><a class="m-link m-text-3" href="#plans">Process</a></li>
         <li><a class="m-link m-text-3" href="#makers">Trust</a></li>
         <li><a class="m-link m-text-3" href="#contact">Quote</a></li>
+        <li><a class="nav-phone m-text-3" href="tel:+18666119238">(866) 611-9238</a></li>
+        <li><a class="nav-cta" href="#contact">Free Estimate</a></li>
       </ul>
       <button class="m-icon-2 nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open the menu"><span></span><span></span></button>
     </div>
   </nav>
   <div class="nav-menu" id="site-menu" hidden>
     <div class="nav-menu__top">
-      <span class="nav-mark" aria-hidden="true"><img src="img/logo%20502.jpeg" alt=""></span>
+      <span class="nav-mark" aria-hidden="true"><span class="nav-logo-text">PlumbManiacs</span></span>
       <button class="m-icon-2 nav-close" type="button" aria-label="Close the menu"><span></span><span></span></button>
     </div>
     <ul class="nav-menu__list" data-8b-items=":scope > li">
+      <li><a class="m-link-2" href="#opening">Home</a></li>
       <li><a class="m-link-2" href="#rooms">Services</a></li>
-      <li><a class="m-link-2" href="#collection">Core Services</a></li>
-      <li><a class="m-link-2" href="#plans">Our Process</a></li>
-      <li><a class="m-link-2" href="#try">Why Choose Us</a></li>
-      <li><a class="m-link-2" href="#repairs">Craftsmanship</a></li>
-      <li><a class="m-link-2" href="#thursdays">Service Area</a></li>
-      <li><a class="m-link-2" href="#contact">Request a Quote</a></li>
+      <li><a class="m-link-2" href="#plans">Process</a></li>
+      <li><a class="m-link-2" href="#makers">Trust</a></li>
+      <li><a class="m-link-2" href="#contact">Quote</a></li>
+      <li><a class="m-link-2" href="#contact">Request Service →</a></li>
     </ul>
-    <p class="nav-menu__meta m-text-3"><span>Greater Indianapolis Area, Indiana</span><a class="m-link-2" href="tel:+13177172197">(317) 717-2197</a></p>
+    <div class="nav-menu__foot">
+    <p class="nav-menu__meta m-text-3"><span>Sylmar, CA / Los Angeles &amp; Southern California</span><a class="m-link-2" href="tel:+18666119238">(866) 611-9238</a><a class="m-link-2" href="mailto:plumbmaniacs1@gmail.com">plumbmaniacs1@gmail.com</a><span>Open 24/7 — Emergency Service</span></p>
+    <nav class="socials nav-menu__socials" aria-label="Social media">
+      <a class="social social--tt" href="#" aria-label="TikTok"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(5.2 4.4) scale(1.58)"><path fill="#25F4EE" transform="translate(-0.85 .25)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(0.85 -.1)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g></svg></a>
+      <a class="social social--fb" href="#" aria-label="Facebook"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1877F2" d="M36 18c0-9.941-8.059-18-18-18S0 8.059 0 18c0 8.984 6.582 16.435 15.188 17.78V23.32h-4.57V18h4.57v-3.96c0-4.51 2.687-7.002 6.8-7.002 1.97 0 4.03.352 4.03.352v4.434h-2.27c-2.236 0-2.933 1.388-2.933 2.812V18h4.99l-.798 5.32h-4.192v12.46C29.418 34.435 36 26.984 36 18z"/><path fill="#fff" d="M25.017 23.32l.798-5.32h-4.99v-3.364c0-1.424.697-2.812 2.933-2.812h2.27V7.39s-2.06-.352-4.03-.352c-4.113 0-6.8 2.492-6.8 7.002V18h-4.57v5.32h4.57v12.46a18.16 18.16 0 0 0 5.624 0V23.32h4.195z"/></svg></a>
+      <a class="social social--ig" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="17.15" cy="6.85" r="1.05" fill="#fff"/></svg></a>
+    </nav>
+    </div>
   </div>
 </header>
 
@@ -748,175 +1028,190 @@ html.lenis, html.lenis body { height: auto; }
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   
   <div class="op-night">
+    <div class="op-night__bg" aria-hidden="true">
+      <img class="op-night__poster op-night__poster--desktop" src="video/hero-van-desktop-poster.jpg" alt="">
+      <img class="op-night__poster op-night__poster--mobile" src="video/hero-van-mobile-poster.jpg" alt="">
+      <video class="op-night__video op-night__video--desktop" autoplay muted loop playsinline preload="metadata" poster="video/hero-van-desktop-poster.jpg" disablepictureinpicture>
+        <source src="video/hero-van-desktop-16x9.mp4" type="video/mp4">
+      </video>
+      <video class="op-night__video op-night__video--mobile" autoplay muted loop playsinline preload="metadata" poster="video/hero-van-mobile-poster.jpg" disablepictureinpicture>
+        <source src="video/hero-van-mobile-9x16.mp4" type="video/mp4">
+      </video>
+      <span class="op-night__shade"></span>
+    </div>
     <span class="op-night__ring" aria-hidden="true"></span>
     <span class="op-night__dome" aria-hidden="true"></span>
     <div class="op-night__lanes" aria-hidden="true"><span class="op-night__rule"></span><span class="op-night__rule"></span></div>
-    <h1 id="opening-title" class="m-text-2 op-night__title">Excellence in Every Detail. Quality is Our Speciality.</h1>
-    <div class="op-night__cta"><a class="m-btn" href="#contact"><span class="m-btn__label">Free Consultation</span></a></div>
-    <figure class="op-night__media">
-      <span class="op-night__pool" aria-hidden="true"></span>
-      <img fetchpriority="high" src="https://images.unsplash.com/photo-1717944443951-b5086c3fc417?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGFtcCUyMGdsb3dpbmclMjBkYXJrJTIwcm9vbXxlbnwxfDB8fHwxNzkxNDA3ODc4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=750&amp;q=60" width="7483" height="4989" alt="Home remodeling project photo placeholder">
-    </figure>
-    <ul class="op-night__list" data-8b-items=":scope > li" data-8b-fixed="3">
-      <li class="op-night__item">
-        <h3 class="m-text-4">15+ Years Experience</h3>
-        <p class="m-text">Serving homeowners across the Greater Indianapolis Area since 2009 with licensed, insured remodeling.</p>
-      </li>
-      <li class="op-night__item">
-        <h3 class="m-text-4">500+ Projects</h3>
-        <p class="m-text">Kitchen remodeling, bathroom renovation, basement finishing, outdoor living and siding installation.</p>
-      </li>
-      <li class="op-night__item">
-        <h3 class="m-text-4">100% Satisfaction</h3>
-        <p class="m-text">Premium craftsmanship, on-time delivery and a free consultation with response within 24 hours.</p>
-      </li>
-    </ul>
+    <div class="op-night__copy">
+      <h1 id="opening-title" class="m-text-2 op-night__title"><span class="op-night__line">We're Maniacs for Perfect Plumbing!</span></h1>
+      <p class="m-text op-night__lede">Family-owned residential and commercial plumbing. 24/7 emergency service in Los Angeles and Southern California.</p>
+      <div class="op-night__cta">
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Free Estimate</span></a>
+        <a class="m-btn op-night__call" href="tel:+18666119238"><span class="m-btn__label">Call (866) 611-9238</span></a>
+      </div>
+    </div>
   </div>
+  <ul class="op-night__list" data-8b-items=":scope > li" data-8b-fixed="3">
+    <li class="op-night__item">
+      <h3 class="m-text-4">24/7 Emergency Service</h3>
+      <p class="m-text">Open 24/7, Monday through Sunday, for plumbing emergencies in Los Angeles and Southern California.</p>
+    </li>
+    <li class="op-night__item">
+      <h3 class="m-text-4">Family Owned</h3>
+      <p class="m-text">A family-owned plumbing company for residential and commercial properties.</p>
+    </li>
+    <li class="op-night__item">
+      <h3 class="m-text-4">Free Estimates</h3>
+      <p class="m-text">Free estimates and transparent pricing before work begins. No hidden fees.</p>
+    </li>
+  </ul>
 </section>
 
 <section id="rooms" data-8b-section="rooms" aria-labelledby="rooms-title">
   <div class="rm-track" data-8b-items=":scope > .rm-room">
     <div class="rm-col rm-head">
-      <h2 id="rooms-title" class="m-text-2">Our remodeling services</h2>
-      <p class="m-text">From kitchens and baths to basements, outdoor living and exterior upgrades, 502 Pro Remodel JC delivers remodeling built around your home and lifestyle.</p>
-      <p class="rm-head__note m-text-3"><span>502 Pro Remodel JC services</span><svg viewBox="0 0 64 22" aria-hidden="true"><path d="M0 11h62M52 1l10 10-10 10"/></svg></p>
+      <h2 id="rooms-title" class="m-text-2">Core plumbing services</h2>
+      <p class="m-text">Ten focused plumbing services for homes and businesses in Los Angeles, Sylmar and Southern California. Open 24/7. Family owned.</p>
+      <p class="rm-head__note m-text-3"><span>PlumbManiacs services</span><svg viewBox="0 0 64 22" aria-hidden="true"><path d="M0 11h62M52 1l10 10-10 10"/></svg></p>
     </div>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Kitchen Remodeling</h3>
+      <h3 class="m-text-2 rm-room__title"><a href="services/emergency-plumbing/" style="color:inherit;text-decoration:none">Emergency Plumbing 24/7</a></h3>
       <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10"/></svg>
-      <p class="m-text rm-room__text">Bespoke cabinetry, premium countertops, and artisan finishes for a kitchen remodeled around how you cook and gather.</p>
-      <a class="m-link m-text rm-room__link" href="services/kitchen-remodeling/">Kitchen Remodeling →</a>
+      <p class="m-text rm-room__text">Open 24/7 when a pipe, drain or leak cannot wait until morning.</p>
+      <a class="m-link m-text rm-room__link" href="services/emergency-plumbing/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1708426045546-8911cfea6162?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bWluaW1hbCUyMGtpdGNoZW4lMjBwZW5kYW50JTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3NzU1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" width="2500" height="2800" alt="Kitchen remodeling project photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="Emergency plumber service van arriving at a Los Angeles home at dusk"></span><img src="public/images/services/emergency-plumbing/emergency-plumber-van-los-angeles.jpg" alt="Emergency plumber service van arriving at a Los Angeles home at dusk" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Bathroom Renovation</h3>
+      <h3 class="m-text-2 rm-room__title"><a href="services/drain-cleaning/" style="color:inherit;text-decoration:none">Drain Cleaning &amp; Unclogging</a></h3>
       <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M4 30c18 2 34-2 44-12S64 4 74 4"/></svg>
-      <p class="m-text rm-room__text">Luxury fixtures, heated floors, and spa-inspired design for bathrooms that feel calm, durable and completely renewed.</p>
-      <a class="m-link m-text rm-room__link" href="services/bathroom-renovation/">Bathroom Renovation →</a>
+      <p class="m-text rm-room__text">Clear clogged drains and get water moving again, with an upfront price first.</p>
+      <a class="m-link m-text rm-room__link" href="services/drain-cleaning/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1719782758789-7dbf0ed54b11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWluaW1hbCUyMGJhdGhyb29tJTIwbWFyYmxlfGVufDF8MXx8fDE3OTE0MDc3Njd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="4000" height="6000" alt="Bathroom renovation project photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="Professional drain cleaning machine clearing a clogged drain"></span><img src="public/images/services/drain-cleaning/drain-cleaning-machine-cable.jpg" alt="Professional drain cleaning machine clearing a clogged drain" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Basement Finishing</h3>
+      <h3 class="m-text-2 rm-room__title"><a href="services/leak-detection-repair/" style="color:inherit;text-decoration:none">Leak Detection &amp; Repair</a></h3>
       <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12"/></svg>
-      <p class="m-text rm-room__text">Fully finished living spaces, home theaters, and guest suites that turn unused square footage into rooms you use every day.</p>
-      <a class="m-link m-text rm-room__link" href="services/basement-finishing/">Basement Finishing →</a>
+      <p class="m-text rm-room__text">Find the leak, repair it, and stop the drip before it runs the house.</p>
+      <a class="m-link m-text rm-room__link" href="services/leak-detection-repair/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1758803275226-1bfc87aa6660?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YmVkcm9vbSUyMGJlZHNpZGUlMjBsYW1wJTIwbWluaW1hbHxlbnwxfDF8fHwxNzkxNDA3NzY3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="3024" height="3780" alt="Basement finishing project photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="Acoustic leak detection equipment locating a hidden water leak"></span><img src="public/images/services/leak-detection-repair/leak-detection-listening-equipment.jpg" alt="Acoustic leak detection equipment locating a hidden water leak" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Outdoor Living</h3>
+      <h3 class="m-text-2 rm-room__title"><a href="services/pipe-repair-replacement/" style="color:inherit;text-decoration:none">Pipe Repair &amp; Replacement</a></h3>
       <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M6 4c6 8-2 14 6 20s20 6 30 2 18-6 30-2"/></svg>
-      <p class="m-text rm-room__text">Composite decking, patios, and outdoor kitchens designed for entertaining and everyday outdoor living.</p>
-      <a class="m-link m-text rm-room__link" href="services/outdoor-living/">Outdoor Living →</a>
+      <p class="m-text rm-room__text">Repair or replace damaged pipe with transparent pricing and work guaranteed.</p>
+      <a class="m-link m-text rm-room__link" href="services/pipe-repair-replacement/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1759722667550-81316a23d723?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGl2aW5nJTIwcm9vbSUyMGZsb29yJTIwbGFtcCUyMG1pbmltYWx8ZW58MXwxfHx8MTc5MTQwNzc4Nnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" width="2500" height="2800" alt="Outdoor living project photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="New copper pipe section installed during a pipe repair"></span><img src="public/images/services/pipe-repair-replacement/pipe-repair-new-copper-section.jpg" alt="New copper pipe section installed during a pipe repair" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Siding Installation</h3>
+      <h3 class="m-text-2 rm-room__title"><a href="services/whole-house-repipe/" style="color:inherit;text-decoration:none">Whole House Repipe</a></h3>
       <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 18c14-12 26-12 34 0s22 12 38-6"/></svg>
-      <p class="m-text rm-room__text">Premium siding materials and expert craftsmanship for curb appeal and lasting protection.</p>
-      <a class="m-link m-text rm-room__link" href="services/siding-installation/">Siding Installation →</a>
+      <p class="m-text rm-room__text">When patches are not enough, we plan a whole house repipe with a clear price.</p>
+      <a class="m-link m-text rm-room__link" href="services/whole-house-repipe/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1582737068506-19cfa00233ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGRlc2slMjBsYW1wJTIwc3R1ZHklMjBtaW5pbWFsfGVufDF8MXx8fDE3OTE0MDc3ODd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="5073" height="7609" alt="Siding installation project photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="New copper manifold installed during a whole house repipe"></span><img src="public/images/services/whole-house-repipe/whole-house-repipe-copper-manifold.jpg" alt="New copper manifold installed during a whole house repipe" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <article class="rm-col rm-room">
-      <h3 class="m-text-2 rm-room__title">Additional Services</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M4 28c10-20 20-24 30-12s14 14 22 2 10-10 16-8"/></svg>
-      <p class="m-text rm-room__text">Additional services include Roofing, Drywall, Floor Painting, Home Additions, Exterior Work and Concrete.</p>
-      <a class="m-link m-text rm-room__link" href="#contact">Ask about your project →</a>
+      <h3 class="m-text-2 rm-room__title"><a href="services/water-heater-services/" style="color:inherit;text-decoration:none">Water Heater Installation &amp; Repair</a></h3>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10"/></svg>
+      <p class="m-text rm-room__text">Repair or install a water heater so hot water is back on the job.</p>
+      <a class="m-link m-text rm-room__link" href="services/water-heater-services/">Open page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1785535573604-62e31f0fd341?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZW50cnl3YXklMjBjb25zb2xlJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3ODE1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="3891" height="5836" alt="Additional remodeling services photo placeholder" loading="lazy"></div>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="New tank water heater professionally installed in a garage"></span><img src="public/images/services/water-heater-services/water-heater-new-install-garage.jpg" alt="New tank water heater professionally installed in a garage" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
+    </article>
+    <article class="rm-col rm-room">
+      <h3 class="m-text-2 rm-room__title"><a href="services/sewer-line-repair/" style="color:inherit;text-decoration:none">Sewer Line Repair</a></h3>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M4 30c18 2 34-2 44-12S64 4 74 4"/></svg>
+      <p class="m-text rm-room__text">Sewer line repair for homes and businesses, including after-hours emergencies.</p>
+      <a class="m-link m-text rm-room__link" href="services/sewer-line-repair/">Open page →</a>
+      <span class="rm-room__strip" aria-hidden="true"></span>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="New sewer pipe installed in a trench during a sewer line repair"></span><img src="public/images/services/sewer-line-repair/sewer-line-repair-trench-pipe.jpg" alt="New sewer pipe installed in a trench during a sewer line repair" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
+    </article>
+    <article class="rm-col rm-room">
+      <h3 class="m-text-2 rm-room__title"><a href="services/pipe-lining/" style="color:inherit;text-decoration:none">Pipe Lining</a></h3>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12"/></svg>
+      <p class="m-text rm-room__text">Pipe lining when that is the right fix, with a free estimate first.</p>
+      <a class="m-link m-text rm-room__link" href="services/pipe-lining/">Open page →</a>
+      <span class="rm-room__strip" aria-hidden="true"></span>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="Trenchless pipe lining equipment set up in a driveway, no digging"></span><img src="public/images/services/pipe-lining/pipe-lining-trenchless-equipment-driveway.jpg" alt="Trenchless pipe lining equipment set up in a driveway, no digging" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
+    </article>
+    <article class="rm-col rm-room">
+      <h3 class="m-text-2 rm-room__title"><a href="services/plumbing-installation-maintenance/" style="color:inherit;text-decoration:none">Plumbing System Installation &amp; Maintenance</a></h3>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M6 4c6 8-2 14 6 20s20 6 30 2 18-6 30-2"/></svg>
+      <p class="m-text rm-room__text">Installation and maintenance for residential and commercial plumbing systems.</p>
+      <a class="m-link m-text rm-room__link" href="services/plumbing-installation-maintenance/">Open page →</a>
+      <span class="rm-room__strip" aria-hidden="true"></span>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="New modern faucet installed in a kitchen sink"></span><img src="public/images/services/plumbing-installation-maintenance/plumbing-installation-new-faucet.jpg" alt="New modern faucet installed in a kitchen sink" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
+    </article>
+    <article class="rm-col rm-room">
+      <h3 class="m-text-2 rm-room__title"><a href="services/residential-commercial-plumbing/" style="color:inherit;text-decoration:none">Residential &amp; Commercial Plumbing</a></h3>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 18c14-12 26-12 34 0s22 12 38-6"/></svg>
+      <p class="m-text rm-room__text">One family-owned crew for residential and commercial plumbing.</p>
+      <a class="m-link m-text rm-room__link" href="services/residential-commercial-plumbing/">Open page →</a>
+      <span class="rm-room__strip" aria-hidden="true"></span>
+      <div class="rm-room__media"><span class="ph" role="img" aria-label="Plumbing service van serving homes and businesses in Los Angeles"></span><img src="public/images/services/residential-commercial-plumbing/residential-commercial-plumbing-van-homes.jpg" alt="Plumbing service van serving homes and businesses in Los Angeles" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"></div>
     </article>
     <div class="rm-col rm-end">
-      <h3 class="m-text-2">Ready to remodel?</h3>
-      <p class="m-text">Request a free consultation. We respond within 24 hours and walk through your vision, space and next steps.</p>
-      <a class="m-btn" href="#contact"><span class="m-btn__label">Request a Quote</span></a>
+      <h3 class="m-text-2">Need a plumber now?</h3>
+      <p class="m-text">Call (866) 611-9238 or request service. Open 24/7. Free estimates.</p>
+      <a class="m-btn" href="#contact"><span class="m-btn__label">Request Service</span></a>
     </div>
   </div>
 </section>
 
-<section id="collection" data-8b-section="collection" aria-labelledby="collection-title">
-  <div class="cl-head">
-    <h2 id="collection-title" class="m-text-2">Core remodeling services</h2>
-    <p class="m-text">Five focused service lines for homeowners in Indianapolis, Carmel, Fishers, Noblesville, Westfield and Zionsville — plus additional remodeling support when your project needs more.</p>
+<section id="more" aria-labelledby="more-title">
+  <p class="more-kicker">Also available</p>
+  <div class="more-head">
+    <h2 id="more-title" class="m-text-2">All Plumbing Services</h2>
+    <p class="m-text">The same family-owned crew handles emergency calls, repairs, installs and maintenance. Ask about any of these on your free estimate.</p>
   </div>
-  <ol class="cl-list" data-8b-items=":scope > li" data-8b-fixed="6">
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Kitchen Remodeling</h3>
-      <p class="m-text cl-row__text">Bespoke cabinetry, premium countertops, and artisan finishes.</p>
-      <p class="cl-row__meta m-text-3"><span>502 Pro Remodel JC</span><a class="m-link" href="services/kitchen-remodeling/">Kitchen Remodeling →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1764757137717-78be1702848a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cGVuZGFudCUyMGxhbXAlMjB3aGl0ZSUyMGNlaWxpbmd8ZW58MXwxfHx8MTc5MTQwNzgxMXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="2729" height="4093" alt="Kitchen remodeling detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Bathroom Renovation</h3>
-      <p class="m-text cl-row__text">Luxury fixtures, heated floors, and spa-inspired design.</p>
-      <p class="cl-row__meta m-text-3"><span>502 Pro Remodel JC</span><a class="m-link" href="services/bathroom-renovation/">Bathroom Renovation →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1655151418942-2bf9df1cfdf3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTV8fGNlcmFtaWMlMjB0YWJsZSUyMGxhbXB8ZW58MXwxfHx8MTc5MTQwNzg3M3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="3876" height="6240" alt="Bathroom renovation detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Basement Finishing</h3>
-      <p class="m-text cl-row__text">Fully finished living spaces, home theaters, and guest suites.</p>
-      <p class="cl-row__meta m-text-3"><span>502 Pro Remodel JC</span><a class="m-link" href="services/basement-finishing/">Basement Finishing →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1787676560635-2567cc0d6dd9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTl8fGxpdmluZyUyMHJvb20lMjBmbG9vciUyMGxhbXAlMjBtaW5pbWFsfGVufDF8MXx8fDE3OTE0MDc3ODZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="4672" height="6246" alt="Basement finishing detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Outdoor Living</h3>
-      <p class="m-text cl-row__text">Composite decking, patios, and outdoor kitchens.</p>
-      <p class="cl-row__meta m-text-3"><span>502 Pro Remodel JC</span><a class="m-link" href="services/outdoor-living/">Outdoor Living →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1655153382868-6f284ebd4aa9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d2FsbCUyMHNjb25jZSUyMG1pbmltYWx8ZW58MXwxfHx8MTc5MTQwNzgxMnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="3866" height="6240" alt="Outdoor living detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Siding Installation</h3>
-      <p class="m-text cl-row__text">Premium siding materials and expert craftsmanship for curb appeal and protection.</p>
-      <p class="cl-row__meta m-text-3"><span>502 Pro Remodel JC</span><a class="m-link" href="services/siding-installation/">Siding Installation →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1770394644068-c1fd69dda1c6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8b3V0ZG9vciUyMHdhbGwlMjBsYW50ZXJuJTIwZmFjYWRlfGVufDF8MXx8fDE3OTE0MDc4MTR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="8736" height="11648" alt="Siding installation detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-    <li class="cl-row">
-      <span class="cl-row__lamp" aria-hidden="true"></span>
-      <h3 class="m-text-2 cl-row__name">Additional Services</h3>
-      <p class="m-text cl-row__text">Roofing, Drywall, Floor Painting, Home Additions, Exterior Work and Concrete.</p>
-      <p class="cl-row__meta m-text-3"><span>Ask us</span><a class="m-link" href="#contact">Request a Quote →</a></p>
-      <figure class="cl-shot"><div class="cl-shot__stick"><div class="cl-shot__move"><img src="https://images.unsplash.com/photo-1749026731003-5ef32cf691a4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGxpZ2h0JTIwYnVsYiUyMGZpbGFtZW50JTIwZGFya3xlbnwxfDF8fHwxNzkxNDA3ODEzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=210&amp;q=60" width="3648" height="5472" alt="Additional remodeling services detail photo placeholder" loading="lazy"></div></div></figure>
-    </li>
-  </ol>
+  <div class="more-grid">
+    <a class="more-item" href="services/emergency-plumbing/"><span class="more-num">01</span><span class="more-name">Emergency Plumbing 24/7</span></a>
+    <a class="more-item" href="services/drain-cleaning/"><span class="more-num">02</span><span class="more-name">Drain Cleaning &amp; Unclogging</span></a>
+    <a class="more-item" href="services/leak-detection-repair/"><span class="more-num">03</span><span class="more-name">Leak Detection &amp; Repair</span></a>
+    <a class="more-item" href="services/pipe-repair-replacement/"><span class="more-num">04</span><span class="more-name">Pipe Repair &amp; Replacement</span></a>
+    <a class="more-item" href="services/whole-house-repipe/"><span class="more-num">05</span><span class="more-name">Whole House Repipe</span></a>
+    <a class="more-item" href="services/water-heater-services/"><span class="more-num">06</span><span class="more-name">Water Heater Installation &amp; Repair</span></a>
+    <a class="more-item" href="services/sewer-line-repair/"><span class="more-num">07</span><span class="more-name">Sewer Line Repair</span></a>
+    <a class="more-item" href="services/pipe-lining/"><span class="more-num">08</span><span class="more-name">Pipe Lining</span></a>
+    <a class="more-item" href="services/plumbing-installation-maintenance/"><span class="more-num">09</span><span class="more-name">Plumbing System Installation &amp; Maintenance</span></a>
+    <a class="more-item" href="services/residential-commercial-plumbing/"><span class="more-num">10</span><span class="more-name">Residential &amp; Commercial Plumbing</span></a>
+  </div>
+  <p class="more-foot"><a class="m-link m-text" href="#contact">Request Service →</a></p>
 </section>
 
 <section id="plans" data-8b-section="plans" aria-labelledby="plans-title">
   <div class="pl-head">
     <div data-8b-motion="rise" data-8b-items=":scope > *">
-      <h2 id="plans-title" class="m-text-2">A clear process from first visit to final walkthrough</h2>
-      <p class="m-text">Every remodel follows three steps designed for clarity, craftsmanship and on-time delivery across the Greater Indianapolis Area.</p>
+      <h2 id="plans-title" class="m-text-2">A clear process from your call to the fix</h2>
+      <p class="m-text">Every job follows three steps: you call, we diagnose with an upfront price, and we fix it. Licensed &amp; Insured. Work Guaranteed.</p>
     </div>
-    <figure class="pl-media"><img src="https://images.unsplash.com/photo-1628900941064-ba8df8b51e4a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YXJjaGl0ZWN0JTIwZmxvb3IlMjBwbGFuJTIwZHJhd2luZyUyMGRlc2t8ZW58MXwwfHx8MTc5MTQwNzg3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" width="4240" height="2384" alt="Remodeling design plan photo placeholder" loading="lazy" data-8b-motion="switchOn"></figure>
+    <figure class="pl-media"><span class="ph" role="img" aria-label="Whole house repipe copper manifold in Los Angeles"></span></figure>
   </div>
   <div class="pl-body">
     <ol class="pl-steps" data-8b-items=":scope > li" data-8b-fixed="3">
       <li class="pl-step" data-8b-motion="rule">
         <span class="pl-step__no m-text-2">1</span>
-        <h3 class="m-text-4">Consultation</h3>
-        <p class="m-text">Complimentary in-home consultation to explore vision, assess space, and discuss possibilities.</p>
+        <h3 class="m-text-4">You Call</h3>
+        <p class="m-text">Call (866) 611-9238 any time. We are open 24/7, Monday through Sunday.</p>
       </li>
       <li class="pl-step" data-8b-motion="rule">
         <span class="pl-step__no m-text-2">2</span>
-        <h3 class="m-text-4">Design</h3>
-        <p class="m-text">Bespoke design tailored to lifestyle, with detailed 3D renderings and material selections.</p>
+        <h3 class="m-text-4">Diagnosis &amp; Upfront Price</h3>
+        <p class="m-text">We diagnose the problem and give you a transparent price before work begins. No hidden fees.</p>
       </li>
       <li class="pl-step" data-8b-motion="rule">
         <span class="pl-step__no m-text-2">3</span>
-        <h3 class="m-text-4">Installation</h3>
-        <p class="m-text">Expert craftsmen executing with meticulous attention to detail, premium materials, and on-time delivery.</p>
+        <h3 class="m-text-4">We Fix It</h3>
+        <p class="m-text">We complete the work with a guarantee. Licensed &amp; Insured. Work Guaranteed.</p>
       </li>
     </ol>
     <div class="pl-cta">
-      <a class="m-btn" href="#contact"><span class="m-btn__label">Free Consultation</span></a>
-      <p class="m-text-3">Response within 24 hours. Licensed &amp; Insured. Premium Craftsmanship.</p>
+      <a class="m-btn" href="#contact"><span class="m-btn__label">Free Estimate</span></a>
+      <p class="m-text-3">Licensed &amp; Insured. Work Guaranteed.</p>
     </div>
   </div>
 </section>
@@ -924,89 +1219,108 @@ html.lenis, html.lenis body { height: auto; }
 <section id="makers" data-8b-section="makers" aria-labelledby="makers-title">
   <div class="mk-head">
     <div class="mk-head__in">
-      <h2 id="makers-title" class="m-text-2">Trusted remodeling credentials</h2>
-      <p class="m-text">Licensed &amp; insured remodeling backed by recognitions homeowners look for — and a track record built since 2009 across Greater Indianapolis.</p>
+      <h2 id="makers-title" class="m-text-2">Why customers trust PlumbManiacs</h2>
+      <p class="m-text">Family owned, open 24/7, free estimates, and licensed &amp; insured plumbing for Los Angeles and Southern California.</p>
     </div>
   </div>
   <ul class="mk-list" data-8b-items=":scope > li">
-    <li class="mk-row"><span class="mk-name">BBB A+</span><span class="mk-where m-text-3"><strong>Rated</strong><span>Better Business Bureau recognition</span></span></li>
-    <li class="mk-row"><span class="mk-name">Angi</span><span class="mk-where m-text-3"><strong>Super Service</strong><span>Homeowner service recognition</span></span></li>
-    <li class="mk-row"><span class="mk-name">HomeAdvisor</span><span class="mk-where m-text-3"><strong>Elite</strong><span>Elite service recognition</span></span></li>
-    <li class="mk-row"><span class="mk-name">Google</span><span class="mk-where m-text-3"><strong>5-Star</strong><span>Customer review recognition</span></span></li>
-    <li class="mk-row"><span class="mk-name">Houzz</span><span class="mk-where m-text-3"><strong>Best</strong><span>Design and remodel recognition</span></span></li>
-    <li class="mk-row"><span class="mk-name">Licensed</span><span class="mk-where m-text-3"><strong>&amp; Insured</strong><span>Trust &amp; credentials</span></span></li>
-    <li class="mk-row"><span class="mk-name">On-Time</span><span class="mk-where m-text-3"><strong>Delivery</strong><span>Projects finished as scheduled</span></span></li>
-    <li class="mk-row"><span class="mk-name">Premium</span><span class="mk-where m-text-3"><strong>Craftsmanship</strong><span>Quality is Our Speciality</span></span></li>
-    <li class="mk-row"><span class="mk-name">Since 2009</span><span class="mk-where m-text-3"><strong>15+ Years</strong><span>Experience remodeling homes</span></span></li>
-    <li class="mk-row"><span class="mk-name">500+</span><span class="mk-where m-text-3"><strong>Projects</strong><span>100% Satisfaction focus</span></span></li>
+    <li class="mk-row"><span class="mk-name">Family Owned</span><span class="mk-where m-text-3"><strong>Local crew</strong><span>Family-owned plumbing company</span></span></li>
+    <li class="mk-row"><span class="mk-name">24/7 Emergency</span><span class="mk-where m-text-3"><strong>Open always</strong><span>Monday through Sunday</span></span></li>
+    <li class="mk-row"><span class="mk-name">Free Estimates</span><span class="mk-where m-text-3"><strong>No charge</strong><span>Ask before the work starts</span></span></li>
+    <li class="mk-row"><span class="mk-name">Transparent Pricing</span><span class="mk-where m-text-3"><strong>No Hidden Fees</strong><span>Upfront price before work begins</span></span></li>
+    <li class="mk-row"><span class="mk-name">Same-Day Service</span><span class="mk-where m-text-3"><strong>When you need it</strong><span>Same-day plumbing service</span></span></li>
+    <li class="mk-row"><span class="mk-name">Work Guaranteed</span><span class="mk-where m-text-3"><strong>We stand behind it</strong><span>The job is backed by our guarantee</span></span></li>
+    <li class="mk-row"><span class="mk-name">Licensed &amp; Insured</span><span class="mk-where m-text-3"><strong>License #1143262</strong><span>Licensed &amp; Insured</span></span></li>
+    <li class="mk-row"><span class="mk-name">No Sales Pressure</span><span class="mk-where m-text-3"><strong>Clear next step</strong><span>You decide with the facts</span></span></li>
   </ul>
 </section>
 
 <section id="try" data-8b-section="try" aria-labelledby="try-title">
   <div class="tr-intro">
     <div data-8b-motion="rise" data-8b-items=":scope > *">
-      <h2 id="try-title" class="m-text-2">Why homeowners choose 502 Pro Remodel JC</h2>
-      <p class="m-text">Excellence in Every Detail. Quality is Our Speciality. From the first consultation to final installation, we focus on premium craftsmanship and clear communication.</p>
+      <h2 id="try-title" class="m-text-2">Why homeowners choose PlumbManiacs</h2>
+      <p class="m-text">We're Maniacs for Perfect Plumbing! Family owned, open 24/7, free estimates, and work guaranteed.</p>
     </div>
-    <a class="m-btn" href="#contact"><span class="m-btn__label">Request a Quote</span></a>
-    <p class="tr-note m-text-3">Free Consultation. Response within 24 hours.</p>
+    <a class="m-btn" href="#contact"><span class="m-btn__label">Request Service</span></a>
+    <p class="tr-note m-text-3">Free estimates. Open 24/7.</p>
   </div>
   <div class="tr-stage">
     <span class="tr-strip" aria-hidden="true"></span>
-    <figure class="tr-media"><img src="https://images.unsplash.com/photo-1785535573662-417e82193598?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y2VyYW1pYyUyMHRhYmxlJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3ODczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=790&amp;q=60" width="4000" height="6000" alt="Home remodeling craftsmanship photo placeholder" loading="lazy" data-8b-motion="switchOn"></figure>
+    <div class="tr-media tr-reel" role="region" aria-roledescription="carousel" aria-label="Service photos">
+      <div class="tr-reel__track" data-8b-motion="switchOn">
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="1 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="Emergency plumber service van arriving at a Los Angeles home at dusk"></span><img src="public/images/services/emergency-plumbing/emergency-plumber-van-los-angeles.jpg" alt="Emergency plumber service van arriving at a Los Angeles home at dusk" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>01</span>Emergency</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="2 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="Professional drain cleaning machine clearing a clogged drain"></span><img src="public/images/services/drain-cleaning/drain-cleaning-machine-cable.jpg" alt="Professional drain cleaning machine clearing a clogged drain" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>02</span>Drains</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="3 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="New copper manifold installed during a whole house repipe"></span><img src="public/images/services/whole-house-repipe/whole-house-repipe-copper-manifold.jpg" alt="New copper manifold installed during a whole house repipe" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>03</span>Repipe</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="4 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="New tank water heater professionally installed in a garage"></span><img src="public/images/services/water-heater-services/water-heater-new-install-garage.jpg" alt="New tank water heater professionally installed in a garage" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>04</span>Heaters</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="5 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="Trenchless pipe lining equipment set up in a driveway, no digging"></span><img src="public/images/services/pipe-lining/pipe-lining-trenchless-equipment-driveway.jpg" alt="Trenchless pipe lining equipment set up in a driveway, no digging" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>05</span>Lining</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="6 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><span class="ph" role="img" aria-label="Plumbing service van serving homes and businesses in Los Angeles"></span><img src="public/images/services/residential-commercial-plumbing/residential-commercial-plumbing-van-homes.jpg" alt="Plumbing service van serving homes and businesses in Los Angeles" onload="this.style.visibility='visible';if(this.previousElementSibling&&this.previousElementSibling.classList.contains('ph'))this.previousElementSibling.remove()" onerror="this.remove()"><figcaption><span>06</span>Homes</figcaption></figure>
+      </div>
+      <div class="tr-reel__ui">
+        <span class="tr-reel__count" aria-live="polite"><span class="tr-reel__now">01</span>&nbsp;/&nbsp;06</span>
+        <button class="tr-reel__btn" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="tr-reel__btn" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
   <ol class="tr-days" data-8b-items=":scope > li" data-8b-fixed="3">
-    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Since 2009</h3><p class="m-text">More than fifteen years remodeling homes across the Greater Indianapolis Area.</p></li>
-    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">500+ Projects</h3><p class="m-text">Kitchens, baths, basements, outdoor living, siding and more completed for local homeowners.</p></li>
-    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">100% Focus</h3><p class="m-text">Licensed &amp; insured work with on-time delivery and premium craftsmanship on every project.</p></li>
+    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">24/7</h3><p class="m-text">Open 24/7, Monday through Sunday, for emergency plumbing service.</p></li>
+    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Same-Day</h3><p class="m-text">Same-day service when you need a plumber on the job.</p></li>
+    <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Family Owned</h3><p class="m-text">A family-owned plumbing company for homes and businesses.</p></li>
   </ol>
 </section>
 
 <section id="repairs" data-8b-section="repairs" aria-labelledby="repairs-title">
   <div class="rp-text">
-    <h2 id="repairs-title" class="m-text-2">Craftsmanship homeowners talk about</h2>
-    <p class="m-text">“502 Pro Remodel JC transformed our outdated kitchen into a modern masterpiece. The attention to detail was incredible, and they finished on time and within budget. Truly exceptional work.”</p>
-    <p class="m-text-3 rp-price">— Michael Thompson, Indianapolis, IN — Kitchen Remodel</p>
-    <a class="m-btn" href="#contact"><span class="m-btn__label">Free Consultation</span></a>
+    <h2 id="repairs-title" class="m-text-2">Areas we cover</h2>
+    <p class="m-text">PlumbManiacs Inc. is based in Sylmar, CA and serves Los Angeles, the San Fernando Valley and Southern California. Wider coverage includes Beverly Hills, Santa Monica, Long Beach, Anaheim, Riverside, San Bernardino, Ventura and Irvine.</p>
+    <a class="m-btn" href="#contact"><span class="m-btn__label">Free Estimate</span></a>
   </div>
-  <figure class="rp-frame">
-    <img class="rp-before" src="https://images.unsplash.com/photo-1774916698642-258ea43637e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmludGFnZSUyMGJyYXNzJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3Nzg4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="2989" height="4484" alt="Remodeling before and after photo placeholder" loading="lazy">
-    <div class="rp-after" aria-hidden="true"><div class="rp-after__in"><img src="https://images.unsplash.com/photo-1774916698642-258ea43637e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmludGFnZSUyMGJyYXNzJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3Nzg4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="2989" height="4484" alt="" loading="lazy"></div></div>
-  </figure>
+  <div class="rp-area">
+    <p class="rp-area__kicker">Service area</p>
+    <ul class="rp-cities">
+      <li><span>01</span>Los Angeles</li>
+      <li><span>02</span>San Fernando Valley</li>
+      <li><span>03</span>Santa Clarita</li>
+      <li><span>04</span>Burbank</li>
+      <li><span>05</span>Glendale</li>
+      <li><span>06</span>Pasadena</li>
+      <li><span>07</span>Sylmar</li>
+    </ul>
+  </div>
   <span class="rp-line" aria-hidden="true"></span>
   <ol class="rp-steps" data-8b-items=":scope > li">
-    <li class="rp-step"><span class="rp-step__no m-text-3">Step 1</span><h3 class="m-text-4">Licensed &amp; Insured</h3><p class="m-text-3">Work with a remodeling team that stands behind its credentials.</p></li>
-    <li class="rp-step"><span class="rp-step__no m-text-3">Step 2</span><h3 class="m-text-4">On-Time Delivery</h3><p class="m-text-3">Projects planned and executed with schedules homeowners can trust.</p></li>
-    <li class="rp-step"><span class="rp-step__no m-text-3">Step 3</span><h3 class="m-text-4">Premium Craftsmanship</h3><p class="m-text-3">Excellence in Every Detail from materials to finishing.</p></li>
-    <li class="rp-step"><span class="rp-step__no m-text-3">Step 4</span><h3 class="m-text-4">Clear Next Step</h3><p class="m-text-3">Free consultation with a response within 24 hours.</p></li>
+    <li class="rp-step"><span class="rp-step__no m-text-3">Step 1</span><h3 class="m-text-4">Licensed &amp; Insured</h3><p class="m-text-3">Licensed &amp; Insured. License #1143262.</p></li>
+    <li class="rp-step"><span class="rp-step__no m-text-3">Step 2</span><h3 class="m-text-4">On-Time Arrival</h3><p class="m-text-3">We show up ready to diagnose and give you a clear next step.</p></li>
+    <li class="rp-step"><span class="rp-step__no m-text-3">Step 3</span><h3 class="m-text-4">Guaranteed Work</h3><p class="m-text-3">Work guaranteed. Licensed &amp; Insured.</p></li>
+    <li class="rp-step"><span class="rp-step__no m-text-3">Step 4</span><h3 class="m-text-4">Clear Next Step</h3><p class="m-text-3">Free estimate and a clear next step.</p></li>
   </ol>
 </section>
 
 <section id="faq" data-8b-section="faq" aria-labelledby="faq-title">
   <div class="fq-head" data-8b-motion="rise" data-8b-items=":scope > *">
-    <h2 id="faq-title" class="m-text-2">Before your remodel begins</h2>
-    <p class="m-text">Short answers based on how 502 Pro Remodel JC works with homeowners. Anything else, <a class="m-link" href="#contact">request a quote</a>.</p>
+    <h2 id="faq-title" class="m-text-2">Before we start the job</h2>
+    <p class="m-text">Short answers from PlumbManiacs Inc. Anything else, <a class="m-link" href="#contact">request service</a>.</p>
   </div>
   <div class="fq-list" data-8b-items=":scope > details">
-    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What areas do you serve?</summary><p class="m-text">Greater Indianapolis Area, Indiana, USA — including Indianapolis, Carmel, Fishers, Noblesville, Westfield and Zionsville.</p></details>
-    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What are your business hours?</summary><p class="m-text">Monday – Friday: 7:00 AM – 6:00 PM. Saturday: 8:00 AM – 2:00 PM.</p></details>
-    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">Do you offer a free consultation?</summary><p class="m-text">Yes. Free Consultation / Request a Quote, with a response within 24 hours.</p></details>
-    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What services do you offer?</summary><p class="m-text">Kitchen Remodeling, Bathroom Renovation, Basement Finishing, Outdoor Living and Siding Installation, plus Roofing, Drywall, Floor Painting, Home Additions, Exterior Work and Concrete.</p></details>
-    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">How do I start a project?</summary><p class="m-text">Call (317) 717-2197 or email 502ProRemodel@gmail.com, or use the quote form. We begin with a complimentary in-home consultation.</p></details>
+    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What areas do you serve?</summary><p class="m-text">Los Angeles, San Fernando Valley, Santa Clarita, Burbank, Glendale, Pasadena and Sylmar. Wider coverage includes Beverly Hills, Santa Monica, Long Beach, Anaheim, Riverside, San Bernardino, Ventura and Irvine.</p></details>
+    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">Are you really available 24/7?</summary><p class="m-text">Yes. PlumbManiacs Inc. is open 24/7, Monday through Sunday, including emergency service.</p></details>
+    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">Do you offer free estimates?</summary><p class="m-text">Yes. Free estimates, with transparent pricing before work begins and no hidden fees.</p></details>
+    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What services do you offer?</summary><p class="m-text">Emergency Plumbing 24/7, Drain Cleaning &amp; Unclogging, Leak Detection &amp; Repair, Pipe Repair &amp; Replacement, Whole House Repipe, Water Heater Installation &amp; Repair, Sewer Line Repair, Pipe Lining, Plumbing System Installation &amp; Maintenance, and Residential &amp; Commercial Plumbing.</p></details>
+    <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">How do I get started?</summary><p class="m-text">Call (866) 611-9238 or email plumbmaniacs1@gmail.com, or use the request form. We are open 24/7.</p></details>
   </div>
 </section>
 
 <section id="thursdays" data-8b-section="thursdays" aria-labelledby="thursdays-title">
-  <h2 id="thursdays-title" class="m-text-2 th-title"><span class="th-line th-line--a">Serving Greater</span> <span class="th-line th-line--b">Indianapolis</span></h2>
-  <p class="th-side m-text-3">Indianapolis · Carmel · Fishers · Noblesville · Westfield · Zionsville</p>
+  <h2 id="thursdays-title" class="m-text-2 th-title"><span class="th-line th-line--a">Plumbing</span> <span class="th-line th-line--b">emergency?</span></h2>
+  <p class="th-side m-text"><a class="m-link-2" href="tel:+18666119238">(866) 611-9238</a></p>
   <div class="th-disc">
     <span class="th-ring th-ring--a" aria-hidden="true"></span>
     <span class="th-ring th-ring--b" aria-hidden="true"></span>
-    <figure class="th-media"><img src="https://images.unsplash.com/photo-1578490343589-ec110a8694b5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bGlnaHRpbmclMjBzaG9wJTIwc2hvd3Jvb20lMjBsYW1wc3xlbnwxfDB8fHwxNzkxNDA3Nzg5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=950&amp;q=60" width="3126" height="2192" alt="Greater Indianapolis remodeling service area photo placeholder" loading="lazy"></figure>
+    <figure class="th-media"><span class="ph" role="img" aria-label="Plumbing tools ready for an emergency call in Los Angeles"></span></figure>
   </div>
   <div class="th-info">
-    <p class="m-text">502 Pro Remodel JC serves the Greater Indianapolis Area with licensed &amp; insured remodeling, on-time delivery and premium craftsmanship. Call (317) 717-2197 or request a free consultation online.</p>
-    <a class="m-link-2 m-text" href="#contact">Request a Quote →</a>
+    <p class="m-text">Call (866) 611-9238 or request service. Open 24/7.</p>
+    <a class="m-link-2 m-text" href="#contact">Request Service →</a>
   </div>
 </section>
 
@@ -1014,35 +1328,41 @@ html.lenis, html.lenis body { height: auto; }
   <div class="ct-info">
     <span class="ct-glow" aria-hidden="true" data-8b-motion="glow"></span>
     <div data-8b-motion="rise" data-8b-items=":scope > *">
-      <h2 id="contact-title" class="m-text-2">Request a free consultation</h2>
-      <address class="ct-address m-text">502 Pro Remodel JC<br>Greater Indianapolis Area<br>Indiana, USA</address>
+      <h2 id="contact-title" class="m-text-2">Request service</h2>
+      <address class="ct-address m-text">PlumbManiacs Inc.<br>15071 Polk Street<br>Sylmar, California 91342<br>Los Angeles &amp; Southern California</address>
     </div>
     <dl class="ct-hours m-text">
-      <dt>Monday – Friday</dt><dd>7:00 AM – 6:00 PM</dd>
-      <dt>Saturday</dt><dd>8:00 AM – 2:00 PM</dd>
-      <dt>Sunday</dt><dd>Closed</dd>
-      <dt>Cities served</dt><dd>Indianapolis, Carmel, Fishers, Noblesville, Westfield, Zionsville</dd>
+      <dt>Hours</dt><dd>Open 24/7 — Mon–Sun</dd>
+      <dt>Cities served</dt><dd>Los Angeles, San Fernando Valley, Santa Clarita, Burbank, Glendale, Pasadena, Sylmar</dd>
     </dl>
-    <p class="ct-reach m-text"><a class="m-link" href="tel:+13177172197">(317) 717-2197</a><a class="m-link" href="mailto:502ProRemodel@gmail.com">502ProRemodel@gmail.com</a></p>
+    <p class="ct-reach m-text"><a class="m-link" href="tel:+18666119238">(866) 611-9238</a><a class="m-link" href="mailto:plumbmaniacs1@gmail.com">plumbmaniacs1@gmail.com</a></p>
   </div>
-  <form class="ct-form" action="#" method="post" novalidate>
-    <p class="m-text">Tell us about your remodel. We respond within 24 hours.</p>
+  <form class="ct-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="ec923cf9-cbc5-4b37-87bf-6a620dcbf71c">
+    <input type="hidden" name="subject" value="New service request from PlumbManiacs Inc.">
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+    <p class="m-text">Tell us about the plumbing issue. Open 24/7.</p>
     <div class="ct-field"><label class="m-text-3" for="ct-name">Your name</label><input class="m-field" id="ct-name" name="name" type="text" autocomplete="name" required></div>
     <div class="ct-field"><label class="m-text-3" for="ct-email">Email</label><input class="m-field" id="ct-email" name="email" type="email" autocomplete="email" required></div>
     <div class="ct-field ct-field--wide"><label class="m-text-3" for="ct-topic">It is about</label>
       <select class="m-field" id="ct-topic" name="topic">
-        <option>Kitchen Remodeling</option>
-        <option>Bathroom Renovation</option>
-        <option>Basement Finishing</option>
-        <option>Decks &amp; Patios</option>
-        <option>Home Addition</option>
+        <option>Emergency Plumbing 24/7</option>
+        <option>Drain Cleaning &amp; Unclogging</option>
+        <option>Leak Detection &amp; Repair</option>
+        <option>Pipe Repair &amp; Replacement</option>
+        <option>Whole House Repipe</option>
+        <option>Water Heater Installation &amp; Repair</option>
+        <option>Sewer Line Repair</option>
+        <option>Pipe Lining</option>
+        <option>Plumbing System Installation &amp; Maintenance</option>
+        <option>Residential &amp; Commercial Plumbing</option>
         <option>Other</option>
       </select>
     </div>
     <div class="ct-field ct-field--wide"><label class="m-text-3" for="ct-message">Message</label><textarea class="m-field" id="ct-message" name="message" rows="4" required></textarea></div>
     <div class="ct-send">
-      <button class="m-btn" type="submit"><span class="m-btn__label">Request a Quote</span></button>
-      <p class="ct-status m-text-3" role="status" data-sent="Thank you. We will respond within 24 hours." data-invalid="Please add your name, an email address and a message."></p>
+      <button class="m-btn" type="submit"><span class="m-btn__label">Request Service</span></button>
+      <p class="ct-status m-text-3" role="status" data-sent="Thank you. We will follow up on your request." data-invalid="Please add your name, an email address and a message."></p>
     </div>
   </form>
 </section>
@@ -1053,24 +1373,33 @@ html.lenis, html.lenis body { height: auto; }
     <nav aria-label="Footer">
       <h2 class="m-text-3">Services</h2>
       <ul data-8b-items=":scope > li">
-        <li><a class="m-link-2 m-text" href="services/kitchen-remodeling/">Kitchen Remodeling</a></li>
-        <li><a class="m-link-2 m-text" href="services/bathroom-renovation/">Bathroom Renovation</a></li>
-        <li><a class="m-link-2 m-text" href="services/basement-finishing/">Basement Finishing</a></li>
-        <li><a class="m-link-2 m-text" href="services/outdoor-living/">Outdoor Living</a></li>
-        <li><a class="m-link-2 m-text" href="services/siding-installation/">Siding Installation</a></li>
+        <li><a class="m-link-2 m-text" href="services/emergency-plumbing/">Emergency Plumbing 24/7</a></li>
+        <li><a class="m-link-2 m-text" href="services/drain-cleaning/">Drain Cleaning &amp; Unclogging</a></li>
+        <li><a class="m-link-2 m-text" href="services/leak-detection-repair/">Leak Detection &amp; Repair</a></li>
+        <li><a class="m-link-2 m-text" href="services/pipe-repair-replacement/">Pipe Repair &amp; Replacement</a></li>
+        <li><a class="m-link-2 m-text" href="services/whole-house-repipe/">Whole House Repipe</a></li>
+        <li><a class="m-link-2 m-text" href="services/water-heater-services/">Water Heater Installation &amp; Repair</a></li>
+        <li><a class="m-link-2 m-text" href="services/sewer-line-repair/">Sewer Line Repair</a></li>
+        <li><a class="m-link-2 m-text" href="services/pipe-lining/">Pipe Lining</a></li>
+        <li><a class="m-link-2 m-text" href="services/plumbing-installation-maintenance/">Plumbing System Installation &amp; Maintenance</a></li>
+        <li><a class="m-link-2 m-text" href="services/residential-commercial-plumbing/">Residential &amp; Commercial Plumbing</a></li>
       </ul>
     </nav>
     <div>
       <h2 class="m-text-3">Service Area</h2>
-      <p class="m-text">Greater Indianapolis Area, Indiana<br>Monday – Friday 7:00 AM – 6:00 PM · Saturday 8:00 AM – 2:00 PM</p>
-    </div>
-    <div>
-      <h2 class="m-text-3">Contact</h2>
-      <p class="ft-reach m-text"><a class="m-link-2" href="tel:+13177172197">(317) 717-2197</a><a class="m-link-2" href="mailto:502ProRemodel@gmail.com">502ProRemodel@gmail.com</a></p>
+      <p class="m-text">Sylmar, CA<br>Los Angeles &amp; Southern California<br>Los Angeles · San Fernando Valley · Santa Clarita · Burbank · Glendale · Pasadena<br>Open 24/7 — Mon–Sun</p>
     </div>
   </div>
-  <p class="ft-mark" style="--len:5" aria-hidden="true"><img src="img/logo%20502.jpeg" alt=""></p>
-  <div class="ft-meta m-text-3"><span>© 2026 502 Pro Remodel JC · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></span><a class="m-link-2" href="#opening">Back to the top ↑</a></div>
+  <nav class="ft-brand" aria-label="PlumbManiacs Inc.">
+    <p class="ft-brand__name"><span>PlumbManiacs Inc.</span><span class="ft-brand__bar" aria-hidden="true"></span><span>Plumbing</span></p>
+    <p class="ft-brand__reach m-text"><a class="m-link-2" href="tel:+18666119238">(866) 611-9238</a><a class="m-link-2" href="mailto:plumbmaniacs1@gmail.com">plumbmaniacs1@gmail.com</a></p>
+    <nav class="socials ft-brand__socials" aria-label="Social media">
+      <a class="social social--tt" href="#" aria-label="TikTok"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(5.2 4.4) scale(1.58)"><path fill="#25F4EE" transform="translate(-0.85 .25)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(0.85 -.1)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g></svg></a>
+      <a class="social social--fb" href="#" aria-label="Facebook"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#1877F2" d="M36 18c0-9.941-8.059-18-18-18S0 8.059 0 18c0 8.984 6.582 16.435 15.188 17.78V23.32h-4.57V18h4.57v-3.96c0-4.51 2.687-7.002 6.8-7.002 1.97 0 4.03.352 4.03.352v4.434h-2.27c-2.236 0-2.933 1.388-2.933 2.812V18h4.99l-.798 5.32h-4.192v12.46C29.418 34.435 36 26.984 36 18z"/><path fill="#fff" d="M25.017 23.32l.798-5.32h-4.99v-3.364c0-1.424.697-2.812 2.933-2.812h2.27V7.39s-2.06-.352-4.03-.352c-4.113 0-6.8 2.492-6.8 7.002V18h-4.57v5.32h4.57v12.46a18.16 18.16 0 0 0 5.624 0V23.32h4.195z"/></svg></a>
+      <a class="social social--ig" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="17.15" cy="6.85" r="1.05" fill="#fff"/></svg></a>
+    </nav>
+  </nav>
+  <div class="ft-meta m-text-3"><span>© 2026 PlumbManiacs Inc. · License #1143262</span><a class="m-link-2" href="#opening">Back to the top ↑</a></div>
 </footer>
 
 <script data-8b-part="section-script:navigation">
@@ -1083,12 +1412,20 @@ html.lenis, html.lenis body { height: auto; }
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
-    if (open) { window.lenis?.stop(); close.focus(); } else { window.lenis?.start(); }
+    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
   };
   toggle.addEventListener('click', () => setOpen(true));
   close.addEventListener('click', () => { setOpen(false); toggle.focus(); });
   menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+  if (document.documentElement.hasAttribute('data-8b-live')) {
+    let last = window.scrollY;
+    addEventListener('scroll', () => {
+      const now = window.scrollY;
+      if (now !== last && !nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', now > last && now > 140);
+      last = now;
+    }, { passive: true });
+  }
 })();
 </script>
 
@@ -1097,297 +1434,293 @@ html.lenis, html.lenis body { height: auto; }
   const form = document.querySelector('#contact .ct-form');
   if (!form) return;
   const status = form.querySelector('.ct-status');
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const valid = form.checkValidity();
-    if (status) status.textContent = valid ? status.dataset.sent : status.dataset.invalid;
-    if (valid) form.reset();
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script data-8b-part="motion-queue">
-(() => {
-  'use strict';
-  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  const parsed = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
-  const ready = () => Promise.all([fonts, parsed]).then(() => firsts);
-  const nextTask = () => window.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve));
-  const refresh = () => {
-    if (typeof window.refreshScroll === 'function') return window.refreshScroll();
-    window.ScrollTrigger?.sort(); window.ScrollTrigger?.refresh();
-  };
-  const run = (setup, name) => {
-    for (const trigger of window.ScrollTrigger?.getAll() || []) if (!trigger.end && window.ScrollTrigger.getAll().includes(trigger)) trigger.refresh(0, 1);
-    const context = window.gsap.context(() => {});
-    const log = new MutationObserver(() => {});
-    log.observe(document.documentElement, { attributes: true, attributeOldValue: true, subtree: true });
-    let failure = null, records;
-    try { context.add(() => { try { setup(); } catch (error) { failure = error; } }); }
-    finally { records = log.takeRecords(); log.disconnect(); }
-    if (!failure) return true;
-    try { context.revert(); } catch (error) { console.error(name, 'revert failed', error); }
-    for (const { target, attributeName, oldValue } of records.reverse()) {
-      const now = target.getAttribute(attributeName);
-      if (oldValue == null) { if (now != null) target.removeAttribute(attributeName); }
-      else if (now !== oldValue) target.setAttribute(attributeName, oldValue);
-    }
-    console.error(name, failure);
-    return false;
-  };
-  let firsts = Promise.resolve(), tail = null, pending = 0, lazy = null, building = 0, firstCount = 0;
-  window.motionReady = ready();
-  parsed.then(() => { if (firstCount && !tail) firsts.then(refresh); });
-  window.queueMotion = (setup, { first = false, near, id } = {}) => {
-    if (!window.gsap || typeof setup !== 'function') return;
-    const name = id || document.currentScript?.getAttribute('data-8b-part') || 'motion';
-    if (near instanceof Element && window.IntersectionObserver) {
-      const watch = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        watch.disconnect();
-        building++;
-        lazy = (lazy || ready()).then(nextTask).then(() => run(setup, name)).finally(() => { if (!--building) refresh(); });
-      }, { rootMargin: '100% 0px' });
-      watch.observe(near);
+    if (!form.checkValidity()) {
+      if (status) status.textContent = status.dataset.invalid;
       return;
     }
-    if (first) { firstCount++; firsts = firsts.then(() => fonts).then(() => { if (!run(setup, name)) refresh(); }); }
-    else {
-      pending++;
-      tail = (tail || ready()).then(nextTask).then(() => run(setup, name))
-        .finally(() => { if (!--pending) refresh(); });
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    if (status) status.textContent = 'Sending…';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+      const data = await response.json();
+      if (!data.success) throw new Error(data.message || 'send failed');
+      if (status) status.textContent = status.dataset.sent;
+      form.reset();
+    } catch (error) {
+      if (status) status.textContent = 'Something went wrong. Please call (866) 611-9238.';
     }
-    window.motionReady = Promise.all([firsts, tail]);
-  };
+    if (button) button.disabled = false;
+  });
 })();
 </script>
-<script data-8b-part="page-init">
-gsap.registerPlugin(ScrollTrigger);
-function navHeight() { const nav = document.getElementById('navigation'); return nav ? nav.offsetHeight : 0; }
-function refreshScroll() { ScrollTrigger.sort(); ScrollTrigger.refresh(); }
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  const lenis = window.lenis = new Lenis({ lerp: 0.09, anchors: { offset: -navHeight() } });
-  const tick = time => lenis.raf(time * 1000);
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
-  return () => { gsap.ticker.remove(tick); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); window.lenis = null; };
-});
-</script>
-<script data-8b-part="motion">
-const effects = {
-  rise(element, vars = {}) {
-    const items = element.children.length ? [...element.children] : [element];
-    const timeline = gsap.timeline(vars);
-    items.forEach((item, index) => timeline.from(item, { y: 26, opacity: 0, duration: 0.9, ease: 'power3.out' }, index * 0.09));
-    return timeline;
-  },
-  rule(element, vars = {}) {
-    return gsap.timeline(vars).fromTo(element, { '--rule': 0 }, { '--rule': 1, duration: 1.1, ease: 'power2.inOut' });
-  },
-  squiggle(element, vars = {}) {
-    const timeline = gsap.timeline(vars);
-    element.querySelectorAll('path').forEach((path, index) => {
-      const length = Math.ceil(path.getTotalLength()) + 2;
-      timeline.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, index * 0.15);
-    });
-    return timeline;
-  },
-  switchOn(element, vars = {}) {
-    return gsap.timeline(vars).fromTo(element, { filter: 'brightness(0.42) grayscale(0.85)' }, { filter: 'brightness(1) grayscale(0)', duration: 1, ease: 'none' });
-  },
-  glow(element, vars = {}) {
-    return gsap.timeline(vars).fromTo(element, { scale: 0.35, opacity: 0.3 }, { scale: 1, opacity: 1, duration: 1, ease: 'none' });
-  },
-  thicken(element, vars = {}) {
-    return gsap.timeline(vars).fromTo(element, { fontWeight: 200 }, { fontWeight: 700, duration: 1, ease: 'none' });
-  }
+
+<script data-8b-part="motion-kit">
+(() => {
+const live = document.documentElement.hasAttribute('data-8b-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
 };
-const onceEffects = ['rise', 'rule', 'squiggle'];
-const scrubEffects = ['switchOn', 'glow'];
-document.querySelectorAll('[data-8b-section]').forEach(section => {
-  [...onceEffects, ...scrubEffects].forEach(name => {
-    const elements = section.querySelectorAll(`[data-8b-motion~="${name}"]`);
-    if (!elements.length) return;
-    const id = `effect:${name}:${section.id}`;
-    queueMotion(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      elements.forEach((element, index) => {
-        if (onceEffects.includes(name)) {
-          const animation = effects[name](element, { paused: true });
-          ScrollTrigger.create({ id: `${id}:${index}`, trigger: element, start: 'top 88%', once: true, animation });
-        } else {
-          ScrollTrigger.create({ id: `${id}:${index}`, trigger: element, start: 'top bottom', end: 'center 45%', scrub: 0.5, animation: effects[name](element) });
-        }
-      });
-    }), { first: section.getBoundingClientRect().top < innerHeight, id });
+const realign = () => document.getAnimations().forEach(animation => {
+if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+});
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+requestAnimationFrame(realign);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts?.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
+return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+if (!window.motionKit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
+const watched = new WeakSet();
+const scan = () => document.getAnimations().forEach(animation => {
+const element = animation.effect?.target;
+if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+watched.add(element);
+watch.observe(element);
+});
+scan();
+addEventListener('load', scan);
+document.addEventListener('animationstart', scan, true);
+})();
+</script>
+<script data-8b-part="scene-script:rooms">
+motionKit.scene('rooms', () => {
+  const section = document.getElementById('rooms');
+  const track = section.querySelector('.rm-track');
+  const rooms = [...track.querySelectorAll('.rm-room')];
+  rooms.forEach(room => room.querySelectorAll('.rm-room__squiggle path').forEach(path => motionKit.set(path, { '--rooms-dash': Math.ceil(path.getTotalLength()) + 2 })));
+  motionKit.measure(() => {
+    const view = document.documentElement.clientWidth;
+    const travel = Math.max(0, track.scrollWidth - view);
+    const pin = Math.round(travel * 0.85);
+    const perPixel = travel ? pin / travel : 0;
+    motionKit.set(section, { '--rooms-travel': travel + 'px', '--rooms-pin': pin + 'px' });
+    rooms.forEach(room => {
+      const from = room.offsetLeft - view * 0.78;
+      const to = room.offsetLeft + room.offsetWidth / 2 - view * 0.5;
+      const start = Math.max(0, from) * perPixel;
+      motionKit.set(room, { '--rooms-from': start + 'px', '--rooms-to': Math.max(start + 1, to * perPixel) + 'px', '--rooms-lit-from': Math.max(0, -from / (to - from)) });
+    });
   });
 });
-queueMotion(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  const nav = document.getElementById('navigation');
-  const trigger = ScrollTrigger.create({ id: 'effect:header:navigation', start: 0, end: 'max', onUpdate: self => {
-    if (nav.classList.contains('is-open')) return;
-    nav.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 140);
-  } });
-  return () => { trigger.kill(); nav.classList.remove('is-hidden'); };
-}), { first: true, id: 'effect:header:navigation' });
+</script>
+<script data-8b-part="scene-script:makers">
+motionKit.scene('makers', () => {
+  const names = [...document.querySelectorAll('#makers .mk-name')];
+  const pen = document.createElement('canvas').getContext('2d');
+  motionKit.measure(() => names.forEach(name => {
+    const style = getComputedStyle(name);
+    const span = weight => { pen.font = weight + ' ' + style.fontSize + ' ' + style.fontFamily; return pen.measureText(name.textContent).width; };
+    motionKit.set(name, { '--makers-wide': (span(700) / span(300)).toFixed(4) });
+  }));
+});
+</script>
+<script data-8b-part="scene-script:try-reel">
+(() => {
+  const reel = document.querySelector('#try .tr-reel');
+  if (!reel) return;
+  const track = reel.querySelector('.tr-reel__track');
+  const slides = [...track.querySelectorAll('.tr-reel__slide')];
+  const now = reel.querySelector('.tr-reel__now');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = i => String(i + 1).padStart(2, '0');
+  const ADVANCE_MS = 7000;
+  let lead = 0, inView = false, hold = false, timer = 0;
+
+  const atEnd = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+  const go = i => {
+    const n = slides.length;
+    i = (i + n) % n;
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  const step = dir => {
+    if (dir > 0 && atEnd()) return go(0);
+    if (dir < 0 && track.scrollLeft <= 4) return go(slides.length - 1);
+    go(lead + dir);
+  };
+  const sync = () => {
+    const x = track.scrollLeft, base = slides[0].offsetLeft;
+    lead = slides.reduce((best, s, i) => Math.abs(s.offsetLeft - base - x) < Math.abs(slides[best].offsetLeft - base - x) ? i : best, 0);
+    const shown = atEnd() ? slides.length - 1 : lead;
+    slides.forEach((s, i) => s.classList.toggle('is-current', i === lead));
+    now.textContent = pad(shown);
+  };
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+
+  const restart = () => {
+    clearInterval(timer);
+    if (still.matches) return;
+    timer = setInterval(() => { if (inView && !hold && !document.hidden) step(1); }, ADVANCE_MS);
+  };
+  reel.querySelectorAll('.tr-reel__btn').forEach(b => b.addEventListener('click', () => { step(Number(b.dataset.dir)); restart(); }));
+  reel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); restart(); }
+  });
+  ['pointerenter', 'focusin'].forEach(t => reel.addEventListener(t, () => { hold = true; }));
+  ['pointerleave', 'focusout'].forEach(t => reel.addEventListener(t, () => { hold = false; restart(); }));
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => track.addEventListener(t, restart, { passive: true }));
+
+  slides.forEach(s => {
+    const v = s.querySelector('video');
+    if (!v) return;
+    const bar = s.querySelector('.tr-reel__bar');
+    v.muted = true;
+    v.addEventListener('timeupdate', () => { if (v.duration) bar.style.setProperty('--p', (v.currentTime / v.duration).toFixed(4)); });
+    s.addEventListener('click', () => {
+      if (v.paused) { delete s.dataset.paused; v.play()?.catch(() => {}); } else { s.dataset.paused = ''; v.pause(); }
+    });
+  });
+
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    const s = e.target, v = s.querySelector('video');
+    const visible = e.intersectionRatio >= 0.6;
+    s.classList.toggle('is-visible', visible);
+    if (!v) return;
+    if (visible && !still.matches && !('paused' in s.dataset)) v.play()?.catch(() => {}); else if (!visible) v.pause();
+  }), { threshold: [0, 0.6, 1] });
+  slides.forEach(s => seen.observe(s));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }).observe(reel);
+
+  sync();
+  restart();
+})();
+</script>
+<script data-8b-part="scene-script:repairs">
+motionKit.scene('repairs', () => {
+  const section = document.getElementById('repairs');
+  const frame = section.querySelector('.rp-frame');
+  const line = section.querySelector('.rp-line');
+  if (!frame || !line) return;
+  motionKit.measure(() => motionKit.set(line, {
+    '--repairs-line-left': frame.offsetLeft + 'px',
+    '--repairs-line-top': frame.offsetTop + 'px',
+    '--repairs-line-width': (innerWidth >= 900 ? section.clientWidth - frame.offsetLeft : frame.offsetWidth) + 'px',
+    '--repairs-line-travel': frame.offsetHeight + 'px'
+  }));
+});
+</script>
+<script>
+(function () {
+  var videos = document.querySelectorAll('#opening .op-night__video');
+  videos.forEach(function (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  });
+})();
 </script>
 
-<script data-8b-part="scene:rooms">
-queueMotion(() => {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const section = document.getElementById('rooms');
-    const track = section.querySelector('.rm-track');
-    const rooms = [...track.querySelectorAll('.rm-room')];
-    section.classList.add('is-track');
-    const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-    const slide = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: { id: 'rooms', trigger: section, start: 'top top', end: () => '+=' + Math.round(distance() * 0.85), pin: true, scrub: 0.7, invalidateOnRefresh: true }
-    });
-    rooms.forEach((room, index) => {
-      const strip = room.querySelector('.rm-room__strip');
-      const photo = room.querySelector('.rm-room__media img');
-      const squiggle = room.querySelector('.rm-room__squiggle');
-      const lit = gsap.timeline({ defaults: { ease: 'none' } });
-      if (strip) lit.fromTo(strip, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
-      if (photo) lit.add(effects.switchOn(photo), 0);
-      if (squiggle) lit.add(effects.squiggle(squiggle), 0);
-      ScrollTrigger.create({ id: `rooms:room-${index + 1}`, trigger: room, containerAnimation: slide, start: 'left 78%', end: 'center 50%', scrub: true, animation: lit });
-    });
-    return () => section.classList.remove('is-track');
+
+<script>
+(function () {
+  function fallback(img) {
+    if (!img || img.dataset.phDone) return;
+    img.dataset.phDone = "1";
+    var prev = img.previousElementSibling;
+    if (!(prev && prev.classList.contains("ph")) && img.parentNode) {
+      var p = document.createElement("span");
+      p.className = "ph";
+      p.setAttribute("role", "img");
+      if (img.alt) p.setAttribute("aria-label", img.alt);
+      img.parentNode.insertBefore(p, img);
+    }
+    img.remove();
+  }
+  document.querySelectorAll('img[src*="public/images/services/"]').forEach(function (img) {
+    img.addEventListener("error", function () { fallback(img); });
+    if (img.complete && img.naturalWidth === 0) fallback(img);
   });
-});
-</script>
-<script data-8b-part="scene:collection">
-queueMotion(() => {
-  gsap.matchMedia().add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 900px)' }, context => {
-    if (!context.conditions.motion) return;
-    const wide = context.conditions.wide;
-    const section = document.getElementById('collection');
-    const rows = [...section.querySelectorAll('.cl-row')];
-    const mode = wide ? 'is-index' : 'is-rows';
-    section.classList.add(mode);
-    rows.forEach((row, index) => {
-      const move = row.querySelector('.cl-shot__move');
-      const photo = move ? move.querySelector('img') : null;
-      const lamp = row.querySelector('.cl-row__lamp');
-      const timeline = gsap.timeline({ defaults: { ease: 'none' } });
-      if ((index > 0 || !wide) && move && photo) {
-        timeline.fromTo(move, { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: 'power1.inOut' }, 0)
-          .fromTo(photo, { yPercent: -100 }, { yPercent: 0, duration: 0.3, ease: 'power1.inOut' }, 0);
-      }
-      if (lamp) {
-        timeline.fromTo(lamp, { scaleY: 0 }, { scaleY: 1, duration: 0.25 }, 0.05)
-          .to(lamp, { scaleY: 0, duration: 0.2 }, 0.8);
-      }
-      timeline.set({}, {}, 1);
-      ScrollTrigger.create({ id: `collection:row-${index + 1}`, trigger: row, start: wide ? 'top 82%' : 'top 92%', end: wide ? 'bottom 30%' : 'bottom 35%', scrub: 0.5, animation: timeline });
-    });
-    return () => section.classList.remove(mode);
-  });
-});
-</script>
-<script data-8b-part="scene:makers">
-queueMotion(() => {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const section = document.getElementById('makers');
-    const list = section.querySelector('.mk-list');
-    const rows = [...list.querySelectorAll('.mk-row')];
-    const names = rows.map(row => row.querySelector('.mk-name'));
-    let centres = [];
-    const measure = () => {
-      centres = rows.map(row => { const box = row.getBoundingClientRect(); return box.top + window.scrollY + box.height / 2; });
-    };
-    const paint = () => {
-      const middle = window.scrollY + innerHeight / 2;
-      const reach = innerHeight * 0.4;
-      rows.forEach((row, index) => {
-        const near = Math.max(0, 1 - Math.abs(centres[index] - middle) / reach);
-        const heat = near * near * (3 - 2 * near);
-        if (names[index]) names[index].style.fontWeight = String(Math.round(300 + heat * 400));
-        row.style.setProperty('--heat', heat.toFixed(3));
-      });
-    };
-    ScrollTrigger.create({ id: 'makers', trigger: list, start: 'top bottom', end: 'bottom top', onRefresh: () => { measure(); paint(); }, onUpdate: paint });
-    measure();
-    paint();
-    return () => {
-      names.forEach(name => name && name.style.removeProperty('font-weight'));
-      rows.forEach(row => row.style.removeProperty('--heat'));
-    };
-  });
-});
-</script>
-<script data-8b-part="scene:repairs">
-queueMotion(() => {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const section = document.getElementById('repairs');
-    const frame = section.querySelector('.rp-frame');
-    const after = frame.querySelector('.rp-after');
-    const inner = frame.querySelector('.rp-after__in');
-    const line = section.querySelector('.rp-line');
-    const steps = [...section.querySelectorAll('.rp-step')];
-    section.classList.add('is-restoring');
-    const place = () => {
-      const wide = innerWidth >= 900;
-      gsap.set(line, { left: frame.offsetLeft, top: frame.offsetTop, width: wide ? section.clientWidth - frame.offsetLeft : frame.offsetWidth, right: 'auto' });
-    };
-    place();
-    const timeline = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { id: 'repairs', trigger: frame, start: 'top 72%', end: 'bottom 42%', scrub: 0.5, invalidateOnRefresh: true, onRefresh: place }
-    });
-    timeline
-      .fromTo(after, { yPercent: -100 }, { yPercent: 0, duration: 1 }, 0)
-      .fromTo(inner, { yPercent: 100 }, { yPercent: 0, duration: 1 }, 0)
-      .fromTo(line, { y: 0, opacity: 1 }, { y: () => frame.offsetHeight, duration: 1 }, 0)
-      .to(line, { opacity: 0, duration: 0.06 }, 0.97);
-    steps.forEach((step, index) => {
-      timeline.fromTo(step, { '--lit': 0 }, { '--lit': 1, duration: 0.1 }, Math.max(0, (index + 0.5) / steps.length - 0.08));
-    });
-    return () => section.classList.remove('is-restoring');
-  });
-});
-</script>
-<script data-8b-part="scene:thursdays">
-queueMotion(() => {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const section = document.getElementById('thursdays');
-    const disc = section.querySelector('.th-disc');
-    const media = disc.querySelector('.th-media');
-    const photo = media.querySelector('img');
-    const rings = [...disc.querySelectorAll('.th-ring')];
-    const first = section.querySelector('.th-line--a');
-    const second = section.querySelector('.th-line--b');
-    const shift = () => innerWidth * (innerWidth >= 900 ? 0.12 : 0.06);
-    const timeline = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { id: 'thursdays', trigger: disc, start: 'top 92%', end: 'center 52%', scrub: 0.6, invalidateOnRefresh: true }
-    });
-    timeline.fromTo(media, { clipPath: 'ellipse(50% 5% at 50% 50%)' }, { clipPath: 'ellipse(50% 50% at 50% 50%)', duration: 1, ease: 'power1.in' }, 0)
-      .fromTo(photo, { scale: 1.3 }, { scale: 1, duration: 1 }, 0);
-    rings.forEach(ring => timeline.fromTo(ring, { scaleY: 0.1 }, { scaleY: 1, duration: 1, ease: 'power1.in' }, 0));
-    if (first) timeline.fromTo(first, { x: () => shift() }, { x: 0, duration: 0.7, ease: 'power1.out' }, 0);
-    if (second) timeline.fromTo(second, { x: () => -shift() }, { x: 0, duration: 0.7, ease: 'power1.out' }, 0);
-  });
-});
-</script>
-<script data-8b-part="scene:sign">
-queueMotion(() => {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const footer = document.getElementById('footer');
-    const mark = footer.querySelector('.ft-mark');
-    const timeline = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { id: 'sign', trigger: mark, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
-    });
-    timeline.add(effects.thicken(mark), 0)
-      .fromTo(mark, { '--sign': 0 }, { '--sign': 1, duration: 1 }, 0);
-  });
-});
+})();
 </script>
 </body>
 </html>
